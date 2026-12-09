@@ -2,6 +2,7 @@
 
   py build.py reference                 -> private/reference.html (avec la grille, jamais publiée sur GitHub)
   py build.py candidat "Prénom Nom"     -> c/<code>.html (sans la grille) + ligne dans private/candidats.csv
+  py build.py rebuild                   -> régénère toutes les pages c/*.html existantes, en gardant leur code
 
 La grille de correction (private/answers.js) n'est injectée que dans la version de référence.
 """
@@ -32,6 +33,10 @@ def main():
         out = ROOT / "private/reference.html"
         out.write_text(page("reference", "reference", "Évaluation Java – référence", True), encoding="utf-8")
         print(out)
+    elif len(sys.argv) >= 2 and sys.argv[1] == "rebuild":
+        for out in sorted((ROOT / "c").glob("*.html")):
+            out.write_text(page("candidate", out.stem, "SIJO – Évaluation technique", False), encoding="utf-8")
+            print(f"{SITE}/c/{out.name}")
     elif len(sys.argv) >= 3 and sys.argv[1] == "candidat":
         name = sys.argv[2]
         code = secrets.token_hex(8)

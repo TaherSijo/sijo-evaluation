@@ -26,6 +26,7 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(8,29,68,.92);backdro
 .timer.low{background:#b42318}
 .progress{font-size:14px;opacity:.85;white-space:nowrap}
 main{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px}
+main.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
 nav.toc{position:sticky;top:92px;align-self:start;color:#fff}
 nav.toc a{display:flex;justify-content:space-between;gap:8px;color:#dbe7ff;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
 nav.toc a:hover,nav.toc a:focus-visible{background:rgba(255,255,255,.1);outline:none}
@@ -93,7 +94,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="timer" id="timer" aria-live="off">2:00:00</div>
 </div></header>
 
-<main>
+<main id="main">
   <nav class="toc" id="toc" aria-label="Sections"></nav>
   <div>
     <section class="hero">
@@ -169,6 +170,8 @@ let sent = store.get("sent", false);
 let sending = false;
 const totalPts = QUESTIONS.reduce((s, q) => s + q.pts, 0);
 const L = i => String.fromCharCode(65 + i);
+const syncLayout = () => $("main").classList.toggle("solo", $("toc").classList.contains("hidden"));
+new MutationObserver(syncLayout).observe($("toc"), {attributes:true, attributeFilter:["class"]});
 
 // ---------- rendu ----------
 function renderToc(){
