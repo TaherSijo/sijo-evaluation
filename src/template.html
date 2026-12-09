@@ -116,6 +116,45 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .end .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:var(--okbg);color:var(--ok)}
 .end .ic.red{background:var(--redbg);color:var(--red)}
 .end svg{width:32px;height:32px}
+.qkind{display:inline-block;font-size:13.5px;font-weight:700;color:var(--acc);margin-left:4px}
+.edstat{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;margin:6px 0 0;padding:7px 10px;border-radius:8px;background:var(--soft);color:var(--mute)}
+.edstat.ok{background:var(--okbg);color:var(--ok)}.edstat.ko{background:var(--redbg);color:var(--red)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.zone,.pool{border:2px dashed #b9cbe9;border-radius:12px;padding:10px;min-height:96px;background:var(--soft);transition:border-color .15s,background .15s}
+.zone h4{margin:0 0 8px;font-size:14px;color:var(--b2)}
+.zone.over,.pool.over,.zone.target{border-color:var(--acc);background:var(--acc2)}
+.pool{min-height:60px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pool:empty::before{content:attr(data-empty);color:var(--mute);font-size:13.5px}
+.zone .chips{display:flex;flex-direction:column;gap:6px}
+.chipi{display:block;text-align:left;width:100%;font:600 14px/1.35 Manrope,sans-serif;background:#fff;border:1.5px solid #c9d7ee;border-radius:9px;padding:8px 10px;cursor:grab;color:var(--ink)}
+.pool .chipi{width:auto;max-width:100%}
+.chipi.sel{border-color:var(--acc);box-shadow:0 0 0 3px #bcd3ff}
+.chipi.dragging{opacity:.4}
+.olist{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:o}
+.olist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:grab}
+.olist li::before{counter-increment:o;content:counter(o);display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--b2);color:#fff;font-weight:800}
+.olist li.over{border-color:var(--acc);background:var(--acc2)}
+.olist .mv{display:flex;gap:4px}.olist .mv button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--b2)}
+.anim{background:#0e1e3d;border-radius:12px;padding:14px;margin:0 0 14px;color:#e6edff}
+.anim .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.anim .ctl button{font:700 14px Manrope,sans-serif;background:#2f6fed;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:38px}
+.anim .ctl button.sec{background:rgba(255,255,255,.12)}
+.anim svg{width:100%;height:auto;display:block}
+.anim .cap{font-size:13.5px;color:#c4d5fa;margin:8px 0 0;min-height:1.4em}
+.svc rect{fill:#16336b;stroke:#5aa2ff;stroke-width:2;transition:fill .3s,stroke .3s}
+.svc text{fill:#fff;font:700 15px Manrope,sans-serif;text-anchor:middle}
+.svc.ok rect{fill:#0f5a3f;stroke:#4fd39a}.svc.ko rect{fill:#6b1a20;stroke:#ff7b82}.svc.off{opacity:.35}
+.flow{stroke:#8fd3ff;stroke-width:3;fill:none;stroke-dasharray:6 6;opacity:0;transition:opacity .3s}.flow.on{opacity:1;animation:dash 1s linear infinite}.flow.ko{stroke:#ff7b82}.flow.ok{stroke:#4fd39a}
+.lbl2{fill:#c4d5fa;font:600 12.5px Manrope,sans-serif;opacity:0;transition:opacity .3s}.lbl2.on{opacity:1}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.mrow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.mrow b{font-size:13.5px}
+.mtrack{position:relative;height:30px;border-bottom:2px solid rgba(255,255,255,.25)}
+.mtrack .mb{position:absolute;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#8fd3ff;display:grid;place-items:center;font:800 11px Manrope,sans-serif;color:#0e1e3d}
+.mtrack .bar{position:absolute;top:10px;height:10px;border-radius:5px;background:#2f6fed}
+.mtrack .bar.cut{background:#ff7b82}.mtrack .bar.done{background:#4fd39a}
+.mtrack .ign{position:absolute;top:-12px;z-index:2;margin-left:-6px;color:#ff9aa0;font:800 15px Manrope,sans-serif}
+@media(prefers-reduced-motion:reduce){.flow.on{animation:none}}
 .hidden{display:none!important}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}nav.toc a{flex:none;display:flex}nav.toc .mini{display:none}.bar .t{display:none}}
 @media(max-width:600px){.bar{gap:8px}.bar img{height:28px}.timer{font-size:15px;padding:6px 10px}.hbtn .tx{display:none}.sec-h h2{font-size:21px}.mk .tx{display:none}}
@@ -129,7 +168,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div class="t" data-t="title"></div>
     <div class="seg" id="langTop" role="group" aria-label="Langue / Language"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
     <button class="chip hbtn hidden" id="btnMarked" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="tx" data-t="marked"></span> <b id="nMarked">0</b></button>
-    <div class="timer hidden" id="timer">2:00:00</div>
+    <div class="timer hidden" id="timer">2:30:00</div>
     <button class="chip hbtn stop hidden" id="btnStop"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span class="tx" data-t="stop"></span></button>
   </div>
   <div class="pbar"><i id="pfill"></i></div>
@@ -190,15 +229,16 @@ td.n,th.n{text-align:right;white-space:nowrap}
 /*__DATA__*/
 const MODE = "__MODE__";
 const ENDPOINT = "https://formspree.io/f/xwlbvpbz";
-const DURATION = 120 * 60 * 1000;
+const DURATION = 150 * 60 * 1000;
 const MONACO = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min";
+const JAVA_PARSER = "https://cdn.jsdelivr.net/npm/java-parser@3.0.1/+esm";
 </script>
 <script>
 {
 const T = {
- fr:{title:"Évaluation technique", h1:"Évaluation technique Java", lead:"Deux heures pour montrer comment tu raisonnes : Java moderne, JVM, concurrence, Spring, persistance, lecture de stack traces et algorithmique.",
+ fr:{title:"Évaluation technique", h1:"Évaluation technique Java", lead:"Deux heures trente pour montrer comment tu raisonnes : Java moderne et ses pièges, JVM, concurrence, Spring, persistance, stack traces, architecture, tests, Angular, IA et algorithmique.",
   chooseLang:"Langue de l'évaluation", before:"Avant de commencer",
-  rules:["Durée : <b>2 heures</b>. Le chronomètre démarre quand tu cliques sur « Commencer » et continue même si tu fermes la page.","Tes réponses sont sauvegardées automatiquement dans ce navigateur : reste sur le même ordinateur et le même navigateur.","Tu peux <b>marquer une question</b> pour y revenir plus tard ; la liste est accessible en haut de la page.","Pour le code, un éditeur Java avec autocomplétion est disponible (Ctrl+Espace). Pas besoin que ça compile au caractère près : c'est le raisonnement qui compte.","À la fin du temps, tes réponses sont envoyées automatiquement. Tu peux aussi arrêter l'entretien à tout moment.","Les changements d'onglet et les collages de texte sont enregistrés."],
+  rules:["Durée : <b>2 h 30</b>. Le chronomètre démarre quand tu cliques sur « Commencer » et continue même si tu fermes la page.","Tes réponses sont sauvegardées automatiquement dans ce navigateur : reste sur le même ordinateur et le même navigateur.","Tu peux <b>marquer une question</b> pour y revenir plus tard ; la liste est accessible en haut de la page.","Pour le code, un éditeur Java avec autocomplétion (Ctrl+Espace) signale les erreurs de syntaxe en direct (soulignées en rouge). C'est le raisonnement qui compte le plus.","Pour les QCM, la question précise entre parenthèses s'il y a une seule ou plusieurs bonnes réponses. Certaines questions sont interactives : glisser-déposer, remise en ordre ou animation à lancer.","À la fin du temps, tes réponses sont envoyées automatiquement. Tu peux aussi arrêter l'entretien à tout moment.","Les changements d'onglet et les collages de texte sont enregistrés."],
   first:"Prénom", last:"Nom", mail:"Email", start:"Commencer l'évaluation", needId:"Renseigne ton prénom, ton nom et un email valide.",
   marked:"Marquées", markedT:"Questions marquées", noMarked:"Aucune question marquée pour l'instant. Utilise « Marquer » sur une question pour la retrouver ici.", close:"Fermer",
   mark:"Marquer", unmark:"Marquée", stop:"Arrêter l'entretien",
@@ -210,12 +250,14 @@ const T = {
   sending:"Envoi en cours…", timeUp:"Temps écoulé : envoi automatique de tes réponses…", retry:"L'envoi a échoué. Nouvelle tentative…", failed:"L'envoi n'a pas abouti. Tes réponses sont sauvegardées : vérifie ta connexion puis réessaie.",
   doneT:"Merci, ton évaluation est envoyée.", doneP:"Tu peux fermer cette page. SIJO reviendra vers toi rapidement.",
   minutes:"min conseillées", pts:"pts", pt:"pt", answered:"réponses", multi:"Plusieurs réponses possibles.",
-  types:{qcm:"QCM",multi:"QCM · plusieurs réponses",text:"Réponse libre",code:"Code Java",stack:"Stack trace"},
+  types:{qcm:"QCM",multi:"QCM · plusieurs réponses",text:"Réponse libre",code:"Code Java",stack:"Stack trace",classify:"Interactif · classement",order:"Interactif · ordre"},
+  kindOne:"(choix unique : une seule bonne réponse)", kindMulti:"(choix multiples : plusieurs bonnes réponses possibles)", pool:"Étiquettes à placer", poolEmpty:"Toutes les étiquettes sont placées.", up:"Monter", down:"Descendre",
+  synOk:"Aucune erreur de syntaxe détectée.", synKo:"Erreur de syntaxe", synWait:"Vérification de la syntaxe…", synNA:"Vérification de la syntaxe indisponible (connexion).", expected:"attendu", found:"trouvé", near:"syntaxe inattendue près de",
   phText:"Ta réponse.", phStack:"Ton analyse : cause racine, ligne à ouvrir, correction.", yourCode:"Ta réponse (code et explications en commentaire)",
-  edHint:"Éditeur Java : Ctrl+Espace pour l'autocomplétion. Explique tes choix en commentaire.", over:"Terminé", stopped:"Arrêté"},
- en:{title:"Technical assessment", h1:"Java technical assessment", lead:"Two hours to show how you think: modern Java, the JVM, concurrency, Spring, persistence, reading stack traces and algorithms.",
+  edHint:"Éditeur Java : Ctrl+Espace pour l'autocomplétion, erreurs de syntaxe soulignées en rouge (survole-les pour le détail). Explique tes choix en commentaire.", over:"Terminé", stopped:"Arrêté"},
+ en:{title:"Technical assessment", h1:"Java technical assessment", lead:"Two and a half hours to show how you think: modern Java and its traps, the JVM, concurrency, Spring, persistence, stack traces, architecture, testing, Angular, AI and algorithms.",
   chooseLang:"Assessment language", before:"Before you start",
-  rules:["Duration: <b>2 hours</b>. The timer starts when you click \"Start\" and keeps running even if you close the page.","Your answers are saved automatically in this browser: stay on the same computer and the same browser.","You can <b>flag a question</b> to come back to it later; the list is available at the top of the page.","For code, a Java editor with autocompletion is available (Ctrl+Space). It does not have to compile perfectly: your reasoning is what counts.","When time is up, your answers are sent automatically. You can also stop the interview at any time.","Tab switches and pasted text are recorded."],
+  rules:["Duration: <b>2 h 30</b>. The timer starts when you click \"Start\" and keeps running even if you close the page.","Your answers are saved automatically in this browser: stay on the same computer and the same browser.","You can <b>flag a question</b> to come back to it later; the list is available at the top of the page.","For code, a Java editor with autocompletion (Ctrl+Space) flags syntax errors as you type (red underline). Your reasoning is what counts most.","For multiple-choice questions, the question says in brackets whether there is one or several right answers. Some questions are interactive: drag and drop, reordering or an animation to run.","When time is up, your answers are sent automatically. You can also stop the interview at any time.","Tab switches and pasted text are recorded."],
   first:"First name", last:"Last name", mail:"Email", start:"Start the assessment", needId:"Please enter your first name, last name and a valid email.",
   marked:"Flagged", markedT:"Flagged questions", noMarked:"No flagged questions yet. Use \"Flag\" on a question to find it here.", close:"Close",
   mark:"Flag", unmark:"Flagged", stop:"Stop the interview",
@@ -227,9 +269,11 @@ const T = {
   sending:"Sending…", timeUp:"Time is up: sending your answers automatically…", retry:"Sending failed. Retrying…", failed:"Sending did not go through. Your answers are saved: check your connection and try again.",
   doneT:"Thank you, your assessment has been sent.", doneP:"You can close this page. SIJO will get back to you shortly.",
   minutes:"min suggested", pts:"pts", pt:"pt", answered:"answered", multi:"Several answers possible.",
-  types:{qcm:"Multiple choice",multi:"Multiple choice · several answers",text:"Free answer",code:"Java code",stack:"Stack trace"},
+  types:{qcm:"Multiple choice",multi:"Multiple choice · several answers",text:"Free answer",code:"Java code",stack:"Stack trace",classify:"Interactive · sorting",order:"Interactive · ordering"},
+  kindOne:"(single choice: only one right answer)", kindMulti:"(multiple choice: several right answers possible)", pool:"Labels to place", poolEmpty:"All labels are placed.", up:"Move up", down:"Move down",
+  synOk:"No syntax error detected.", synKo:"Syntax error", synWait:"Checking syntax…", synNA:"Syntax check unavailable (connection).", expected:"expected", found:"found", near:"unexpected syntax near",
   phText:"Your answer.", phStack:"Your analysis: root cause, line to open, fix.", yourCode:"Your answer (code, with explanations in comments)",
-  edHint:"Java editor: Ctrl+Space for autocompletion. Explain your choices in comments.", over:"Finished", stopped:"Stopped"}
+  edHint:"Java editor: Ctrl+Space for autocompletion, syntax errors underlined in red (hover for details). Explain your choices in comments.", over:"Finished", stopped:"Stopped"}
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -269,7 +313,7 @@ function staticTexts(){
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("h1").textContent = isRef ? (lang === "fr" ? "Évaluation technique Java · référence" : "Java technical assessment · reference") : t("h1");
-  $("lead").textContent = isRef ? `${QUESTIONS.length} questions · ${totalPts} points · 2 h` : t("lead");
+  $("lead").textContent = isRef ? `${QUESTIONS.length} questions · ${totalPts} points (note ramenée sur 100) · 2 h 30` : t("lead");
   $("rules").innerHTML = t("rules").map(r => `<li><span>${r}</span></li>`).join("");
   $("submitInfo").textContent = isRef ? (lang === "fr" ? "Dans la version de référence, l'envoi est désactivé." : "Sending is disabled in the reference version.") : t("finishP");
   document.title = isRef ? document.title : `SIJO – ${t("title")}`;
@@ -279,21 +323,26 @@ function renderQuestion(q){
   const a = A[q.id] || {}, val = answers[q.id];
   const on = marks.includes(q.id);
   let body = "";
+  if (q.anim) body += animHtml(q.anim);
   if (q.code) body += `<pre class="src${q.type === "stack" ? " stack" : ""}">${esc(q.code)}</pre>`;
   if (q.type === "qcm" || q.type === "multi") {
     const tp = q.type === "qcm" ? "radio" : "checkbox", sel = Array.isArray(val) ? val : [];
     body += `<div class="opts" role="${q.type === "qcm" ? "radiogroup" : "group"}" aria-label="${q.id}">` + tr(q.options).map((o, i) =>
       `<label class="opt${(a.correct || []).includes(i) ? " good" : ""}"><input type="${tp}" name="${q.id}" value="${i}" data-q="${q.id}"${sel.includes(i) ? " checked" : ""}><span><span class="k">${L(i)}.</span> ${esc(o)}</span></label>`).join("") + `</div>`;
     if (q.type === "multi") body += `<p class="hint">${t("multi")}</p>`;
+  } else if (q.type === "classify") {
+    body += classifyHtml(q);
+  } else if (q.type === "order") {
+    body += orderHtml(q);
   } else if (q.type === "code") {
     const v = typeof val === "string" ? val : starterOf(q);
-    body += `<p class="lbl">${t("yourCode")}</p><div class="ed" id="ed-${q.id}" data-q="${q.id}"></div><textarea class="codein hidden" id="in-${q.id}" data-q="${q.id}" spellcheck="false" aria-label="${q.id}">${esc(v)}</textarea><p class="edhint">${t("edHint")}</p>`;
+    body += `<p class="lbl">${t("yourCode")}</p><div class="ed" id="ed-${q.id}" data-q="${q.id}"></div><textarea class="codein hidden" id="in-${q.id}" data-q="${q.id}" spellcheck="false" aria-label="${q.id}">${esc(v)}</textarea><p class="edstat" id="st-${q.id}" role="status"></p><p class="edhint">${t("edHint")}</p>`;
   } else {
     body += `<textarea id="in-${q.id}" data-q="${q.id}" placeholder="${q.type === "stack" ? t("phStack") : t("phText")}" aria-label="${q.id}">${esc(typeof val === "string" ? val : "")}</textarea>`;
   }
   if (isRef && a.expect) body += `<div class="exp"><b>${lang === "fr" ? "Réponse attendue" : "Expected answer"}</b>${esc(a.expect)}</div>`;
   if (isRef && a.level) body += `<div class="exp lvl"><b>${lang === "fr" ? "Niveau senior / tech lead" : "Senior / tech lead level"}</b>${esc(a.level)}</div>`;
-  return `<article class="card q${on ? " marked" : ""}" id="q-${q.id}"><div class="qh"><span class="qid">${q.id}</span><span class="type">${t("types")[q.type]}</span><span class="pts">${q.pts} ${q.pts > 1 ? t("pts") : t("pt")}</span><button class="mk" data-mark="${q.id}" aria-pressed="${on}">${MK}<span class="tx">${on ? t("unmark") : t("mark")}</span></button></div><div class="qt">${tr(q.q)}</div>${body}</article>`;
+  return `<article class="card q${on ? " marked" : ""}" id="q-${q.id}"><div class="qh"><span class="qid">${q.id}</span><span class="type">${t("types")[q.type]}</span><span class="pts">${q.pts} ${q.pts > 1 ? t("pts") : t("pt")}</span><button class="mk" data-mark="${q.id}" aria-pressed="${on}">${MK}<span class="tx">${on ? t("unmark") : t("mark")}</span></button></div><div class="qt">${tr(q.q)}${q.type === "qcm" ? ` <span class="qkind">${t("kindOne")}</span>` : q.type === "multi" ? ` <span class="qkind">${t("kindMulti")}</span>` : ""}</div>${body}</article>`;
 }
 function renderExam(){
   disposeEditors();
@@ -303,10 +352,125 @@ function renderExam(){
     return `<section id="sec-${s.id}"><div class="sec-h"><h2>${s.id}. ${esc(tr(s.title))}</h2><span class="meta">${s.minutes} ${t("minutes")} · ${pts} ${t("pts")}</span></div>${qs.map(renderQuestion).join("")}</section>`;
   }).join("");
   initEditors();
+  initAnims();
   updateProgress();
+}
+
+// ---------- questions interactives ----------
+const chipHtml = (q, i) => `<button type="button" class="chipi" draggable="true" data-cq="${q.id}" data-item="${i}">${esc(tr(q.items)[i])}</button>`;
+function classifyHtml(q){
+  const v = answers[q.id] && typeof answers[q.id] === "object" && !Array.isArray(answers[q.id]) ? answers[q.id] : {};
+  const items = tr(q.items), zones = tr(q.zones);
+  const pool = items.map((_, i) => i).filter(i => v[i] == null);
+  return `<div class="cls" data-cls="${q.id}"><p class="lbl">${t("pool")}</p><div class="pool" data-cq="${q.id}" data-zone="-1" data-empty="${esc(t("poolEmpty"))}">${pool.map(i => chipHtml(q, i)).join("")}</div>
+  <div class="zones">${zones.map((z, zi) => `<div class="zone" data-cq="${q.id}" data-zone="${zi}"><h4>${esc(z)}</h4><div class="chips">${items.map((_, i) => i).filter(i => v[i] === zi).map(i => chipHtml(q, i)).join("")}</div></div>`).join("")}</div></div>`;
+}
+function orderOf(q){ const v = answers[q.id]; return Array.isArray(v) && v.length === tr(q.items).length ? v : tr(q.items).map((_, i) => i); }
+function orderHtml(q){
+  const items = tr(q.items);
+  return `<ol class="olist" data-ord="${q.id}">${orderOf(q).map((i, pos) => `<li draggable="true" data-oq="${q.id}" data-pos="${pos}"><span>${esc(items[i])}</span><span class="mv"><button type="button" data-omv="-1" aria-label="${t("up")}">▲</button><button type="button" data-omv="1" aria-label="${t("down")}">▼</button></span></li>`).join("")}</ol>`;
+}
+function rerender(q){
+  const el = q.type === "classify" ? document.querySelector(`[data-cls="${q.id}"]`) : document.querySelector(`[data-ord="${q.id}"]`);
+  if (el) el.outerHTML = q.type === "classify" ? classifyHtml(q) : orderHtml(q);
+}
+const qById = id => QUESTIONS.find(q => q.id === id);
+let picked = null;   // étiquette sélectionnée au clic : {q, i}
+function placeItem(qid, i, zone){
+  if (state === "sent" || state === "stopped") return;
+  const q = qById(qid), v = Object.assign({}, typeof answers[qid] === "object" && !Array.isArray(answers[qid]) ? answers[qid] : {});
+  if (zone < 0) delete v[i]; else v[i] = zone;
+  onAnswer(qid, v); store.set("answers", answers); picked = null; rerender(q);
+}
+function moveOrder(qid, from, to){
+  if (state === "sent" || state === "stopped") return;
+  const q = qById(qid), o = orderOf(q).slice();
+  if (to < 0 || to >= o.length || from === to) return;
+  const [x] = o.splice(from, 1); o.splice(to, 0, x);
+  onAnswer(qid, o); store.set("answers", answers); rerender(q);
+  const li = document.querySelector(`[data-ord="${qid}"] li[data-pos="${to}"]`); if (li) li.focus();
+}
+
+// ---------- animations ----------
+const AT = {
+ fr:{play:"▶ Lancer le scénario", reset:"Réinitialiser", click:"Clic", clicks:"Clics", saga:["A reçoit une commande.","A appelle B (stock) : B enregistre la réservation.","A appelle C (paiement) : C échoue (500 / timeout).","D n'est jamais appelé. La réservation de B existe toujours…"], okB:"✔ réservation enregistrée", koC:"✘ échec : 500 / timeout", offD:"non appelé", mhelp:"Chaque clic lance un appel HTTP de 2 s. Clique vite plusieurs fois, puis lentement.", mend:"Fenêtre de 12 s terminée : réinitialise pour recommencer.", ign:"ignoré"},
+ en:{play:"▶ Run the scenario", reset:"Reset", click:"Click", clicks:"Clicks", saga:["A receives an order.","A calls B (stock): B saves the reservation.","A calls C (payment): C fails (500 / timeout).","D is never called. B's reservation still exists…"], okB:"✔ reservation saved", koC:"✘ failed: 500 / timeout", offD:"not called", mhelp:"Each click starts a 2 s HTTP call. Click quickly several times, then slowly.", mend:"The 12 s window is over: reset to start again.", ign:"ignored"}
+};
+function animHtml(kind){
+  const a = AT[lang];
+  if (kind === "saga") return `<div class="anim" data-anim="saga"><div class="ctl"><button type="button" data-play>${a.play}</button></div>
+  <svg viewBox="0 0 640 210" role="img" aria-label="A → B, C, D">
+   <path class="flow" data-f="b" d="M140 105 C 210 105, 220 35, 300 35"/><path class="flow" data-f="c" d="M140 105 L 300 105"/><path class="flow" data-f="d" d="M140 105 C 210 105, 220 175, 300 175"/>
+   <g class="svc" data-s="a"><rect x="20" y="80" width="120" height="50" rx="10"/><text x="80" y="110">A · ${lang === "fr" ? "commandes" : "orders"}</text></g>
+   <g class="svc" data-s="b"><rect x="300" y="10" width="120" height="50" rx="10"/><text x="360" y="40">B · stock</text></g>
+   <g class="svc" data-s="c"><rect x="300" y="80" width="120" height="50" rx="10"/><text x="360" y="110">C · ${lang === "fr" ? "paiement" : "payment"}</text></g>
+   <g class="svc" data-s="d"><rect x="300" y="150" width="120" height="50" rx="10"/><text x="360" y="180">D · ${lang === "fr" ? "facture" : "invoice"}</text></g>
+   <text class="lbl2" data-l="b" x="432" y="40">${a.okB}</text><text class="lbl2" data-l="c" x="432" y="110">${a.koC}</text><text class="lbl2" data-l="d" x="432" y="180">${a.offD}</text>
+  </svg><p class="cap" aria-live="polite"></p></div>`;
+  return `<div class="anim" data-anim="marbles"><div class="ctl"><button type="button" data-click>${a.click}</button><button type="button" class="sec" data-reset>${a.reset}</button></div>
+  <div class="mrow"><b>${a.clicks}</b><div class="mtrack" data-tr="in"></div></div>
+  <div class="mrow"><b>${lang === "fr" ? "Opérateur X" : "Operator X"}</b><div class="mtrack" data-tr="x"></div></div>
+  <div class="mrow"><b>${lang === "fr" ? "Opérateur Y" : "Operator Y"}</b><div class="mtrack" data-tr="y"></div></div>
+  <p class="cap" aria-live="polite">${a.mhelp}</p></div>`;
+}
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function initAnims(){
+  document.querySelectorAll('[data-anim="saga"]').forEach(box => {
+    box.querySelector("[data-play]").addEventListener("click", () => {
+      const a = AT[lang], cap = box.querySelector(".cap"), sel = x => box.querySelector(x);
+      box.querySelectorAll(".svc").forEach(g => g.setAttribute("class", "svc"));
+      box.querySelectorAll(".flow").forEach(f => f.setAttribute("class", "flow"));
+      box.querySelectorAll(".lbl2").forEach(f => f.setAttribute("class", "lbl2"));
+      const steps = [
+        [0, () => { cap.textContent = a.saga[0]; sel('[data-s="a"]').setAttribute("class", "svc ok"); }],
+        [900, () => { cap.textContent = a.saga[1]; sel('[data-f="b"]').setAttribute("class", "flow on"); }],
+        [2000, () => { sel('[data-s="b"]').setAttribute("class", "svc ok"); sel('[data-f="b"]').setAttribute("class", "flow on ok"); sel('[data-l="b"]').setAttribute("class", "lbl2 on"); }],
+        [2800, () => { cap.textContent = a.saga[2]; sel('[data-f="c"]').setAttribute("class", "flow on"); }],
+        [3900, () => { sel('[data-s="c"]').setAttribute("class", "svc ko"); sel('[data-f="c"]').setAttribute("class", "flow on ko"); sel('[data-l="c"]').setAttribute("class", "lbl2 on"); }],
+        [4800, () => { cap.textContent = a.saga[3]; sel('[data-s="d"]').setAttribute("class", "svc off"); sel('[data-l="d"]').setAttribute("class", "lbl2 on"); }]
+      ];
+      if (reduceMotion()) { steps.forEach(([, f]) => f()); cap.textContent = a.saga.join(" "); return; }
+      steps.forEach(([ms, f]) => setTimeout(f, ms));
+    });
+  });
+  document.querySelectorAll('[data-anim="marbles"]').forEach(box => {
+    const WIN = 12000, CALL = 2000, tr = k => box.querySelector(`[data-tr="${k}"]`);
+    let t0 = null, n = 0, x = null, y = null, raf = null, bars = [];
+    const pct = ms => Math.min(100, 100 * ms / WIN) + "%";
+    const add = (k, html, left) => { const e = document.createElement("span"); e.innerHTML = html; const el = e.firstChild; el.style.left = pct(left); tr(k).appendChild(el); return el; };
+    const loop = () => {
+      const now = Date.now() - t0; let live = false;
+      for (const b of bars) {
+        if (b.state === "run") {
+          if (now >= b.start + CALL) { b.state = "done"; b.el.classList.add("done"); add(b.k, `<span class="mb">${b.n}</span>`, b.start + CALL); if (b.k === "x" && x === b) x = null; if (b.k === "y" && y === b) y = null; }
+          else live = true;
+          b.el.style.width = pct(Math.min(now, b.start + CALL) - b.start);
+        }
+      }
+      raf = live ? requestAnimationFrame(loop) : null;
+    };
+    const start = (k, now) => { const el = add(k, `<span class="bar"></span>`, now); const b = {k, n, start: now, state: "run", el}; bars.push(b); return b; };
+    box.querySelector("[data-click]").addEventListener("click", () => {
+      if (t0 === null) t0 = Date.now();
+      const now = Date.now() - t0;
+      if (now > WIN - CALL) { box.querySelector(".cap").textContent = AT[lang].mend; return; }
+      n++; add("in", `<span class="mb">${n}</span>`, now);
+      if (x && x.state === "run") { x.state = "cut"; x.el.classList.add("cut"); x.el.style.width = pct(now - x.start); }
+      x = start("x", now);
+      if (y && y.state === "run") add("y", `<span class="ign" title="${AT[lang].ign}">×</span>`, now);
+      else y = start("y", now);
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    box.querySelector("[data-reset]").addEventListener("click", () => {
+      t0 = null; n = 0; x = y = null; bars = []; if (raf) cancelAnimationFrame(raf); raf = null;
+      ["in", "x", "y"].forEach(k => tr(k).innerHTML = ""); box.querySelector(".cap").textContent = AT[lang].mhelp;
+    });
+  });
 }
 function answered(q){
   const v = answers[q.id];
+  if (q.type === "classify") return !!v && typeof v === "object" && Object.keys(v).length === tr(q.items).length;
+  if (q.type === "order") return Array.isArray(v) && v.length > 0;
   if (Array.isArray(v)) return v.length > 0;
   if (typeof v !== "string" || !v.trim()) return false;
   return q.type !== "code" || v.trim() !== starterOf(q).trim();
@@ -405,7 +569,8 @@ function initEditors(){
       if (!document.body.contains(box)) continue;
       const id = box.dataset.q, ta = $("in-" + id);
       const ed = m.editor.create(box, {value: ta.value, language:"java", theme:"vs-dark", automaticLayout:true, minimap:{enabled:false}, fontFamily:"JetBrains Mono, monospace", fontSize:14, scrollBeyondLastLine:false, tabSize:4, wordBasedSuggestions:"currentDocument", quickSuggestions:{other:true, comments:false, strings:false}, readOnly: state === "sent" || state === "stopped"});
-      ed.onDidChangeModelContent(() => { ta.value = ed.getValue(); onAnswer(id, ta.value); });
+      ed.onDidChangeModelContent(() => { ta.value = ed.getValue(); onAnswer(id, ta.value); scheduleCheck(id, ed); });
+      scheduleCheck(id, ed, 50);
       ed.onDidPaste(e => { if (!isRef) { const n = ed.getModel().getValueInRange(e.range).length; pastes[id] = (pastes[id] || 0) + n; store.set("pastes", pastes); } });
       editors[id] = ed;
     }
@@ -413,6 +578,46 @@ function initEditors(){
     // éditeur indisponible : on garde une zone de texte monospace
     for (const box of boxes) { box.classList.add("hidden"); const ta = $("in-" + box.dataset.q); if (ta) ta.classList.remove("hidden"); }
   });
+}
+// ---------- vérification de la syntaxe Java (java-parser, dans le navigateur) ----------
+let parserReady = null;
+const loadParser = () => parserReady || (parserReady = import(JAVA_PARSER));
+const checkT = {};
+function scheduleCheck(id, ed, delay = 600){
+  clearTimeout(checkT[id]);
+  checkT[id] = setTimeout(() => checkSyntax(id, ed), delay);
+}
+function parseErr(msg){
+  const m = /line: (\d+), column: (\d+)!\n([^\n]*)/.exec(msg || "");
+  if (!m) return null;
+  let txt = m[3].replace(/!$/, "");
+  const e1 = /Expecting --> '(.+?)' <-- but found --> '(.*?)' <--/.exec(txt);
+  const e2 = /but found: '(.*?)'/.exec(txt);
+  if (e1) txt = `« ${e1[1]} » ${t("expected")}, « ${e1[2] === "" ? "EOF" : e1[2]} » ${t("found")}`;
+  else if (e2) txt = `${t("near")} « ${e2[1] === "" ? "EOF" : e2[1]} »`;
+  else if (/lexing/.test(msg)) txt = `${t("near")} ${txt.slice(0, 80)}`;
+  return {line: +m[1], col: +m[2], txt};
+}
+async function checkSyntax(id, ed){
+  const st = $("st-" + id); if (!st || !ed.getModel()) return;
+  let jp;
+  try { jp = await loadParser(); } catch (e) { st.className = "edstat"; st.textContent = t("synNA"); return; }
+  const code = ed.getValue(), m = window.monaco;
+  const tries = [[code, 0], ["class __W {\n" + code + "\n}", 1], ["class __W { void __m() throws Exception {\n" + code + "\n}}", 1]];
+  let best = null;
+  for (const [src, off] of tries) {
+    try { jp.parse(src); best = null; break; }
+    catch (err) {
+      const p = parseErr(err.message); if (!p) continue;
+      p.line = Math.max(1, Math.min(p.line - off, ed.getModel().getLineCount()));
+      if (!best || p.line > best.line || (p.line === best.line && p.col > best.col)) best = p;
+    }
+  }
+  const model = ed.getModel();
+  if (!best) { m.editor.setModelMarkers(model, "java", []); st.className = "edstat ok"; st.textContent = "✔ " + t("synOk"); return; }
+  const endCol = Math.max(best.col + 1, model.getLineMaxColumn(best.line));
+  m.editor.setModelMarkers(model, "java", [{severity: m.MarkerSeverity.Error, message: best.txt, startLineNumber: best.line, startColumn: best.col, endLineNumber: best.line, endColumn: endCol}]);
+  st.className = "edstat ko"; st.textContent = `✘ ${t("synKo")} — ${lang === "fr" ? "ligne" : "line"} ${best.line}, col. ${best.col} : ${best.txt}`;
 }
 function disposeEditors(){ for (const id in editors) { editors[id].dispose(); delete editors[id]; } }
 
@@ -438,12 +643,41 @@ function bindExam(){
     const id = e.target.dataset && e.target.dataset.q; if (!id || isRef) return;
     pastes[id] = (pastes[id] || 0) + ((e.clipboardData && e.clipboardData.getData("text")) || "").length; store.set("pastes", pastes);
   });
+  let drag = null;
+  ex.addEventListener("dragstart", e => {
+    const chip = e.target.closest && e.target.closest(".chipi"), li = e.target.closest && e.target.closest("li[data-oq]");
+    if (chip) drag = {kind: "c", q: chip.dataset.cq, i: +chip.dataset.item, el: chip};
+    else if (li) drag = {kind: "o", q: li.dataset.oq, i: +li.dataset.pos, el: li};
+    else return;
+    drag.el.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", drag.q);
+  });
+  ex.addEventListener("dragend", () => { if (drag) drag.el.classList.remove("dragging"); ex.querySelectorAll(".over").forEach(z => z.classList.remove("over")); drag = null; });
+  ex.addEventListener("dragover", e => {
+    if (!drag) return;
+    const z = drag.kind === "c" ? e.target.closest("[data-zone]") : e.target.closest("li[data-oq]");
+    if (!z || (z.dataset.cq || z.dataset.oq) !== drag.q) return;
+    e.preventDefault(); ex.querySelectorAll(".over").forEach(o => o !== z && o.classList.remove("over")); z.classList.add("over");
+  });
+  ex.addEventListener("drop", e => {
+    if (!drag) return;
+    const z = drag.kind === "c" ? e.target.closest("[data-zone]") : e.target.closest("li[data-oq]");
+    if (!z || (z.dataset.cq || z.dataset.oq) !== drag.q) return;
+    e.preventDefault();
+    const d = drag; drag = null;
+    if (d.kind === "c") placeItem(d.q, d.i, +z.dataset.zone); else moveOrder(d.q, d.i, +z.dataset.pos);
+  });
   ex.addEventListener("keydown", e => {
     if (e.key === "Tab" && e.target.classList.contains("codein") && !e.shiftKey) {
       e.preventDefault(); const ta = e.target; ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); onAnswer(ta.dataset.q, ta.value);
     }
   });
   ex.addEventListener("click", e => {
+    const chip = e.target.closest(".chipi");
+    if (chip) { const sel = !chip.classList.contains("sel"); ex.querySelectorAll(".chipi.sel").forEach(c => c.classList.remove("sel")); picked = sel ? {q: chip.dataset.cq, i: +chip.dataset.item} : null; if (sel) chip.classList.add("sel"); return; }
+    const zone = e.target.closest("[data-zone]");
+    if (zone && picked && zone.dataset.cq === picked.q) { placeItem(picked.q, picked.i, +zone.dataset.zone); return; }
+    const mv = e.target.closest("[data-omv]");
+    if (mv) { const li = mv.closest("li"); moveOrder(li.dataset.oq, +li.dataset.pos, +li.dataset.pos + +mv.dataset.omv); return; }
     const b = e.target.closest("[data-mark]"); if (!b) return;
     const id = b.dataset.mark, on = !marks.includes(id);
     marks = on ? [...marks, id] : marks.filter(x => x !== id); store.set("marks", marks);
@@ -480,6 +714,11 @@ function startTimer(){
 // ---------- envoi ----------
 function answerText(q){
   const v = answers[q.id];
+  if (q.type === "classify") {
+    if (!v || typeof v !== "object" || !Object.keys(v).length) return "(sans réponse)";
+    return q.items.fr.map((it, i) => `${it} → ${v[i] == null ? "(non placé)" : q.zones.fr[v[i]]}`).join(" | ");
+  }
+  if (q.type === "order") return Array.isArray(v) && v.length ? v.map((i, p) => `${p + 1}. ${q.items.fr[i]}`).join(" | ") : "(sans réponse)";
   if (q.type === "qcm" || q.type === "multi") {
     if (!Array.isArray(v) || !v.length) return "(sans réponse)";
     return v.slice().sort().map(i => `${L(i)}. ${q.options.fr[i]}`).join(" | ");

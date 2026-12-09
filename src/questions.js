@@ -1,27 +1,39 @@
 // Questions de l'évaluation technique Java, en français et en anglais.
 // Ce fichier part dans la page du candidat : il ne contient AUCUNE réponse.
 // Les réponses et le barème sont dans private/answers.js (référence uniquement).
-// type : "qcm" (une réponse), "multi" (plusieurs réponses), "text", "code" (éditeur Java), "stack"
+// type : "qcm" (une réponse), "multi" (plusieurs réponses), "text", "code" (éditeur Java), "stack",
+//        "classify" (glisser chaque élément dans une zone), "order" (remettre des étapes dans l'ordre)
+// anim : animation interactive affichée au-dessus de la question ("saga", "marbles").
 // code : extrait affiché au-dessus de la réponse ; starter : code de départ dans l'éditeur.
 const SECTIONS = [
-  {id:"A", minutes:12, title:{fr:"Java moderne (8 → 25)", en:"Modern Java (8 → 25)"}},
-  {id:"B", minutes:14, title:{fr:"JVM, mémoire et performance", en:"JVM, memory and performance"}},
-  {id:"C", minutes:12, title:{fr:"Concurrence et virtual threads", en:"Concurrency and virtual threads"}},
-  {id:"D", minutes:8,  title:{fr:"Design patterns et conception", en:"Design patterns and design"}},
-  {id:"E", minutes:16, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
-  {id:"F", minutes:16, title:{fr:"Persistance : JPA, Hibernate, SQL", en:"Persistence: JPA, Hibernate, SQL"}},
-  {id:"G", minutes:12, title:{fr:"Lire une stack trace", en:"Reading a stack trace"}},
-  {id:"H", minutes:10, title:{fr:"HTTP, Kafka, cloud et CI", en:"HTTP, Kafka, cloud and CI"}},
-  {id:"I", minutes:20, title:{fr:"Algorithmique", en:"Algorithms"}}
+  {id:"A", minutes:14, title:{fr:"Java moderne (8 → 25)", en:"Modern Java (8 → 25)"}},
+  {id:"J", minutes:12, title:{fr:"Pièges du langage Java", en:"Java language traps"}},
+  {id:"B", minutes:10, title:{fr:"JVM, mémoire et performance", en:"JVM, memory and performance"}},
+  {id:"C", minutes:10, title:{fr:"Concurrence et virtual threads", en:"Concurrency and virtual threads"}},
+  {id:"D", minutes:6,  title:{fr:"Design patterns et conception", en:"Design patterns and design"}},
+  {id:"E", minutes:20, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
+  {id:"F", minutes:12, title:{fr:"Persistance : JPA, Hibernate, SQL", en:"Persistence: JPA, Hibernate, SQL"}},
+  {id:"G", minutes:10, title:{fr:"Lire une stack trace", en:"Reading a stack trace"}},
+  {id:"H", minutes:6,  title:{fr:"HTTP, Kafka, cloud et CI", en:"HTTP, Kafka, cloud and CI"}},
+  {id:"K", minutes:14, title:{fr:"Architecture et microservices", en:"Architecture and microservices"}},
+  {id:"L", minutes:10, title:{fr:"Tests, qualité et refactoring", en:"Testing, quality and refactoring"}},
+  {id:"M", minutes:6,  title:{fr:"Angular", en:"Angular"}},
+  {id:"N", minutes:6,  title:{fr:"IA dans le développement", en:"AI in software development"}},
+  {id:"I", minutes:14, title:{fr:"Algorithmique", en:"Algorithms"}}
 ];
 
 const QUESTIONS = [
 // ---------- A. Java moderne ----------
-{id:"A1", s:"A", type:"multi", pts:1,
- q:{fr:"Parmi ces versions de Java, lesquelles sont des versions LTS ?",
-    en:"Which of these Java versions are LTS releases?"},
- options:{fr:["Java 8","Java 11","Java 17","Java 21","Java 22","Java 25"],
-          en:["Java 8","Java 11","Java 17","Java 21","Java 22","Java 25"]}},
+{id:"A1", s:"A", type:"qcm", pts:1,
+ q:{fr:"Un record redéfinit son accesseur. Qu'affiche ce code ?",
+    en:"A record overrides its accessor. What does this code print?"},
+ code:`record Person(String name, int age) {
+    public String name() { return name.toUpperCase(); }
+}
+var p = new Person("ana", 30);
+System.out.println(p.name() + " " + p);`,
+ options:{fr:["ANA Person[name=ANA, age=30]","ANA Person[name=ana, age=30]","ana Person[name=ana, age=30]","Erreur de compilation : on ne peut pas redéfinir l'accesseur d'un record"],
+          en:["ANA Person[name=ANA, age=30]","ANA Person[name=ana, age=30]","ana Person[name=ana, age=30]","Compilation error: a record accessor cannot be overridden"]}},
 {id:"A2", s:"A", type:"text", pts:3,
  q:{fr:"Quelles sont les nouveautés majeures de Java 21 ? Cite-en au moins quatre et explique en une phrase l'intérêt de chacune.",
     en:"What are the major new features of Java 21? Name at least four and explain in one sentence why each one matters."}},
@@ -58,6 +70,57 @@ static double area(Shape s) {
 {id:"A5", s:"A", type:"text", pts:1,
  q:{fr:"Quels sont les différents types d'exceptions en Java ? Décris la hiérarchie et dis quand tu utilises chacun.",
     en:"What are the different kinds of exceptions in Java? Describe the hierarchy and say when you use each one."}},
+
+{id:"A6", s:"A", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce text block ?", en:"What does this text block print?"},
+ code:`String t = """
+    Hello\\
+    World
+    """;
+System.out.print(t);`,
+ options:{fr:["« Hello » et « World » sur deux lignes","« Hello World » puis un saut de ligne","« HelloWorld » puis un saut de ligne","Erreur de compilation"],
+          en:["\"Hello\" and \"World\" on two lines","\"Hello World\" followed by a line break","\"HelloWorld\" followed by a line break","Compilation error"]}},
+{id:"A7", s:"A", type:"qcm", pts:1,
+ q:{fr:"Que vaut <code>r</code> ?", en:"What is the value of <code>r</code>?"},
+ code:`int day = 3;
+String r = switch (day) {
+    case 1, 7 -> "week-end";
+    default -> {
+        String x = "semaine";
+        yield x.toUpperCase();
+    }
+};`,
+ options:{fr:["semaine","SEMAINE","Erreur de compilation : il faut un return dans le bloc","Erreur de compilation : default est interdit dans une switch expression"],
+          en:["semaine","SEMAINE","Compilation error: the block needs a return","Compilation error: default is not allowed in a switch expression"]}},
+{id:"A8", s:"A", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il avec ce switch sur des types ?", en:"What happens with this type switch?"},
+ code:`Object o = 42;
+String r = switch (o) {
+    case Number n  -> "nombre";
+    case Integer i -> "entier";
+    default        -> "autre";
+};`,
+ options:{fr:["r vaut « nombre »","r vaut « entier »","Erreur de compilation","r vaut « autre »"],
+          en:["r is \"nombre\"","r is \"entier\"","Compilation error","r is \"autre\""]}},
+{id:"A9", s:"A", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce code (Java 21) ?", en:"What does this code print (Java 21)?"},
+ code:`List<Integer> l = new ArrayList<>(List.of(1, 2, 3));
+l.addFirst(0);
+System.out.println(l.reversed() + " " + l.getLast());`,
+ options:{fr:["[3, 2, 1, 0] 3","[3, 2, 1, 0] 0","Erreur de compilation : addFirst n'existe pas sur List","UnsupportedOperationException"],
+          en:["[3, 2, 1, 0] 3","[3, 2, 1, 0] 0","Compilation error: addFirst does not exist on List","UnsupportedOperationException"]}},
+{id:"A10", s:"A", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il à la compilation ?", en:"What happens at compile time?"},
+ code:`interface Greeter {
+    private String prefix() { return "Bonjour "; }
+    default String greet(String n) { return prefix() + n; }
+    static Greeter create() { return new Greeter() {}; }
+}
+Greeter g = Greeter.create();
+System.out.println(g.greet("Ana"));   // ligne X
+Greeter h = g.create();               // ligne Y`,
+ options:{fr:["Tout compile","Erreur à la ligne X","Erreur à la ligne Y","Erreur : une interface ne peut pas avoir de méthode private"],
+          en:["Everything compiles","Error on line X","Error on line Y","Error: an interface cannot have a private method"]}},
 
 // ---------- B. JVM ----------
 {id:"B1", s:"B", type:"text", pts:3,
@@ -216,6 +279,91 @@ public class ImportService {
   "The nearest one in the dependency tree (\"nearest wins\"); at equal depth, the first one declared.",
   "Both, loaded by different classloaders.",
   "Neither: the build fails until the conflict is resolved."]}},
+
+{id:"E6", s:"E", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il si on met <code>@Transactional</code> sur une méthode <code>private</code> d'un bean Spring (proxy par défaut) ?",
+    en:"What happens if you put <code>@Transactional</code> on a <code>private</code> method of a Spring bean (default proxy mode)?"},
+ options:{fr:["La transaction fonctionne normalement.","L'annotation est ignorée : le proxy ne peut pas intercepter une méthode private.","Le démarrage de l'application échoue.","Elle ne fonctionne que si la méthode est appelée depuis la même classe."],
+          en:["The transaction works normally.","The annotation is ignored: the proxy cannot intercept a private method.","The application fails to start.","It only works when the method is called from the same class."]}},
+{id:"E7", s:"E", type:"qcm", pts:1,
+ q:{fr:"Que vaut le champ <code>url</code> après le démarrage ?", en:"What is the value of the <code>url</code> field after startup?"},
+ code:`@Component
+public class Config {
+    @Value("\${api.url}")
+    private static String url;
+}`,
+ options:{fr:["La valeur de api.url","null : Spring n'injecte pas les champs static","Le texte « \${api.url} »","Le démarrage échoue"],
+          en:["The value of api.url","null: Spring does not inject static fields","The text \"\${api.url}\"","Startup fails"]}},
+{id:"E8", s:"E", type:"qcm", pts:1,
+ q:{fr:"Deux beans du même type : l'un porte <code>@Primary</code>, et le point d'injection porte <code>@Qualifier(\"autre\")</code>. Lequel est injecté ?",
+    en:"Two beans of the same type: one has <code>@Primary</code>, and the injection point has <code>@Qualifier(\"autre\")</code>. Which one is injected?"},
+ options:{fr:["Le bean @Primary, il est prioritaire sur tout.","Le bean « autre » : @Qualifier est explicite, @Primary n'est qu'un choix par défaut.","Aucun : NoUniqueBeanDefinitionException.","Cela dépend de l'ordre de déclaration des beans."],
+          en:["The @Primary bean, it always wins.","The \"autre\" bean: @Qualifier is explicit, @Primary is only a default.","Neither: NoUniqueBeanDefinitionException.","It depends on the order the beans are declared."]}},
+{id:"E9", s:"E", type:"qcm", pts:2,
+ q:{fr:"La banque est injoignable et <code>pay</code> lève l'IOException. Quel est l'état de la base ?",
+    en:"The bank cannot be reached and <code>pay</code> throws the IOException. What is the state of the database?"},
+ code:`@Transactional
+public void pay(Order order) throws IOException {
+    repo.save(order);
+    throw new IOException("Banque injoignable");
+}`,
+ options:{fr:["Rollback : la commande n'est pas enregistrée.","Commit : la commande est enregistrée malgré l'exception, car une exception checked ne déclenche pas de rollback.","Cela dépend du niveau d'isolation.","La transaction reste ouverte jusqu'au timeout."],
+          en:["Rollback: the order is not saved.","Commit: the order is saved despite the exception, because a checked exception does not trigger a rollback.","It depends on the isolation level.","The transaction stays open until it times out."]}},
+{id:"E10", s:"E", type:"qcm", pts:2,
+ q:{fr:"Que se passe-t-il au démarrage de l'application ?", en:"What happens when the application starts?"},
+ code:`@Service
+public class ApiClient {
+    @Value("\${api.url}")
+    private String url;
+    private final URI uri;
+
+    public ApiClient() {
+        this.uri = URI.create(url);
+    }
+}`,
+ options:{fr:["Tout fonctionne : url est injecté avant le constructeur.","Le démarrage échoue (NullPointerException) : le champ est injecté après le constructeur, url vaut donc null.","uri vaut « \${api.url} ».","Erreur de compilation : un champ final doit être injecté."],
+          en:["It works: url is injected before the constructor.","Startup fails (NullPointerException): the field is injected after the constructor, so url is null.","uri is \"\${api.url}\".","Compilation error: a final field must be injected."]}},
+{id:"E11", s:"E", type:"qcm", pts:2,
+ q:{fr:"<code>compute()</code> est appelée depuis un autre bean, avec <code>@EnableAsync</code> activé. Que se passe-t-il ?",
+    en:"<code>compute()</code> is called from another bean, with <code>@EnableAsync</code> enabled. What happens?"},
+ code:`// AsyncService
+@Async
+public String compute() {
+    return "ok";
+}
+
+// Appelant
+String r = asyncService.compute();
+System.out.println(r.length());`,
+ options:{fr:["Affiche 2.","NullPointerException : le proxy rend la main tout de suite et renvoie null, car le type de retour n'est pas un Future.","L'appelant attend la fin de compute() puis affiche 2.","Erreur de compilation : une méthode @Async doit renvoyer void."],
+          en:["Prints 2.","NullPointerException: the proxy returns immediately with null, because the return type is not a Future.","The caller waits for compute() to finish, then prints 2.","Compilation error: an @Async method must return void."]}},
+{id:"E12", s:"E", type:"text", pts:6,
+ q:{fr:"Étude de cas : un virement bancaire. Réponds aux quatre questions, en les numérotant.<br>1. Le contrôleur appelle <code>transfer(...)</code>. Le virement est-il enregistré en base ? Pourquoi ?<br>2. On corrige en appelant directement <code>doTransfer</code> depuis le contrôleur. Le solde est insuffisant : quel est l'état de la base après l'exception ?<br>3. Deux virements partent du même compte au même moment. Que peut-il se passer, et comment l'éviter ?<br>4. Que changerais-tu dans ce code ?",
+    en:"Case study: a bank transfer. Answer the four questions, numbering them.<br>1. The controller calls <code>transfer(...)</code>. Is the transfer saved in the database? Why?<br>2. We fix it by calling <code>doTransfer</code> directly from the controller. The balance is insufficient: what is the state of the database after the exception?<br>3. Two transfers leave the same account at the same moment. What can happen, and how do you prevent it?<br>4. What would you change in this code?"},
+ code:`@Service
+public class TransferService {
+
+    @Autowired
+    AccountRepository repo;
+
+    public void transfer(Long fromId, Long toId, BigDecimal amount)
+            throws InsufficientFundsException {
+        doTransfer(fromId, toId, amount);
+    }
+
+    @Transactional
+    public void doTransfer(Long fromId, Long toId, BigDecimal amount)
+            throws InsufficientFundsException {
+        Account from = repo.findById(fromId).orElseThrow();
+        Account to = repo.findById(toId).orElseThrow();
+
+        from.setBalance(from.getBalance().subtract(amount));
+        if (from.getBalance().signum() < 0) {
+            throw new InsufficientFundsException(); // exception checked
+        }
+        to.setBalance(to.getBalance().add(amount));
+    }
+}`},
 
 // ---------- F. Persistance ----------
 {id:"F1", s:"F", type:"text", pts:4,
@@ -379,5 +527,196 @@ Found one Java-level deadlock:
     public LruCache(int capacity) { }
     public V get(K key) { }
     public void put(K key, V value) { }
-}`}
+}`},
+
+// ---------- J. Pièges du langage ----------
+{id:"J1", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que renvoie <code>test()</code> ?", en:"What does <code>test()</code> return?"},
+ code:`int test() {
+    try {
+        return 1;
+    } finally {
+        return 2;
+    }
+}`,
+ options:{fr:["1","2","Erreur de compilation : deux return","Une exception"],
+          en:["1","2","Compilation error: two returns","An exception"]}},
+{id:"J2", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il avec <code>Arrays.asList(1, 2, 3).add(4)</code> ?", en:"What happens with <code>Arrays.asList(1, 2, 3).add(4)</code>?"},
+ options:{fr:["La liste devient [1, 2, 3, 4].","UnsupportedOperationException : la liste a une taille fixe.","Erreur de compilation.","add renvoie false sans rien modifier."],
+          en:["The list becomes [1, 2, 3, 4].","UnsupportedOperationException: the list has a fixed size.","Compilation error.","add returns false and changes nothing."]}},
+{id:"J3", s:"J", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce code ?", en:"What does this code print?"},
+ code:`String s = "hello";
+s.concat(" world");
+s.replace("h", "H");
+s.toUpperCase();
+System.out.println(s);`,
+ options:{fr:["HELLO WORLD","Hello world","hello","hello world"],
+          en:["HELLO WORLD","Hello world","hello","hello world"]}},
+{id:"J4", s:"J", type:"qcm", pts:1,
+ q:{fr:"Quelles lignes compilent ?", en:"Which lines compile?"},
+ code:`short s = 1;
+s = s + 1;   // ligne 1
+s += 1;      // ligne 2`,
+ options:{fr:["Les deux","Aucune","Seulement la ligne 1","Seulement la ligne 2"],
+          en:["Both","Neither","Only line 1","Only line 2"]}},
+{id:"J5", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que vaut <code>i</code> après <code>int i = 5; i = i++;</code> ?", en:"What is <code>i</code> after <code>int i = 5; i = i++;</code>?"},
+ options:{fr:["5","6","4","Comportement indéfini"], en:["5","6","4","Undefined behaviour"]}},
+{id:"J6", s:"J", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce code ?", en:"What does this code print?"},
+ code:`class A {
+    static String s() { return "A"; }
+    String i() { return "A"; }
+}
+class B extends A {
+    static String s() { return "B"; }
+    String i() { return "B"; }
+}
+A x = new B();
+System.out.println(x.s() + x.i());`,
+ options:{fr:["AA","AB","BA","BB"], en:["AA","AB","BA","BB"]}},
+{id:"J7", s:"J", type:"qcm", pts:1,
+ q:{fr:"<code>Parent</code> et <code>Child</code> déclarent chacun un champ <code>name</code>. Avec <code>Parent p = new Child();</code>, quel champ lit <code>p.name</code> ?",
+    en:"<code>Parent</code> and <code>Child</code> each declare a <code>name</code> field. With <code>Parent p = new Child();</code>, which field does <code>p.name</code> read?"},
+ options:{fr:["Celui de Child, comme pour les méthodes.","Celui de Parent : les champs ne sont pas polymorphes.","Erreur de compilation : champ ambigu.","Le premier initialisé."],
+          en:["Child's, as with methods.","Parent's: fields are not polymorphic.","Compilation error: ambiguous field.","Whichever is initialised first."]}},
+{id:"J8", s:"J", type:"qcm", pts:1,
+ q:{fr:"Une classe implémente deux interfaces qui ont la même méthode <code>default</code>. Que se passe-t-il ?",
+    en:"A class implements two interfaces that have the same <code>default</code> method. What happens?"},
+ options:{fr:["La première interface déclarée gagne.","Erreur de compilation tant que la classe ne redéfinit pas la méthode (elle peut appeler InterfaceA.super.methode()).","Erreur à l'exécution au premier appel.","La dernière interface déclarée gagne."],
+          en:["The first interface declared wins.","Compilation error until the class overrides the method (it can call InterfaceA.super.method()).","Runtime error on the first call.","The last interface declared wins."]}},
+{id:"J9", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que contient la liste après <code>remove(1)</code> ?", en:"What does the list contain after <code>remove(1)</code>?"},
+ code:`List<Integer> list = new ArrayList<>(List.of(10, 20, 30));
+list.remove(1);`,
+ options:{fr:["[10, 20, 30] : la valeur 1 n'existe pas","[20, 30]","[10, 30]","Erreur de compilation : appel ambigu"],
+          en:["[10, 20, 30]: the value 1 does not exist","[20, 30]","[10, 30]","Compilation error: ambiguous call"]}},
+{id:"J10", s:"J", type:"qcm", pts:1,
+ q:{fr:"<code>List&lt;Object&gt; list = new ArrayList&lt;String&gt;();</code> compile-t-il ?", en:"Does <code>List&lt;Object&gt; list = new ArrayList&lt;String&gt;();</code> compile?"},
+ options:{fr:["Oui, car String hérite d'Object.","Non : les generics sont invariants ; il faudrait List<? extends Object>.","Oui, avec un avertissement unchecked.","Non, car ArrayList n'implémente pas List<Object>."],
+          en:["Yes, because String extends Object.","No: generics are invariant; you would need List<? extends Object>.","Yes, with an unchecked warning.","No, because ArrayList does not implement List<Object>."]}},
+{id:"J11", s:"J", type:"qcm", pts:1,
+ q:{fr:"Ce multi-catch compile-t-il ?", en:"Does this multi-catch compile?"},
+ code:`try {
+    Files.readString(Path.of("a.txt"));
+} catch (FileNotFoundException | IOException e) {
+    System.out.println("erreur");
+}`,
+ options:{fr:["Oui","Non : FileNotFoundException est une sous-classe d'IOException","Oui, avec un avertissement","Erreur seulement si le fichier n'existe pas"],
+          en:["Yes","No: FileNotFoundException is a subclass of IOException","Yes, with a warning","Error only if the file does not exist"]}},
+{id:"J12", s:"J", type:"code", pts:4,
+ q:{fr:"Réponds en commentaire aux questions 1 et 2, puis réécris la méthode (question 3).<br>1. Le fichier n'existe pas : que se passe-t-il exactement ?<br>2. Quels problèmes de gestion d'erreur vois-tu ?<br>3. Réécris la méthode en Java moderne.",
+    en:"Answer questions 1 and 2 in comments, then rewrite the method (question 3).<br>1. The file does not exist: what exactly happens?<br>2. Which error-handling problems do you see?<br>3. Rewrite the method in modern Java."},
+ code:`public String readFirstLine(String path) {
+    BufferedReader br = null;
+    try {
+        br = new BufferedReader(new FileReader(path));
+        return br.readLine();
+    } catch (IOException e) {
+        e.printStackTrace();
+        return null;
+    } finally {
+        try {
+            br.close();
+        } catch (IOException e) {
+        }
+    }
+}`},
+
+// ---------- K. Architecture ----------
+{id:"K1", s:"K", type:"classify", pts:4,
+ q:{fr:"Architecture hexagonale : range chaque élément d'un service de virement dans la bonne zone. Glisse les étiquettes, ou clique sur une étiquette puis sur une zone.",
+    en:"Hexagonal architecture: put each element of a transfer service in the right zone. Drag the labels, or click a label and then a zone."},
+ zones:{fr:["Domaine (cœur métier)","Port (interface)","Adaptateur"], en:["Domain (business core)","Port (interface)","Adapter"]},
+ items:{fr:["Entité Account et règle « le solde ne doit jamais être négatif »","Interface AccountRepository, définie et utilisée par le domaine","Contrôleur REST POST /transfers","Implémentation JPA d'AccountRepository","Calcul de la marge d'un financement","Interface TransferUseCase, appelée par l'extérieur","Listener RabbitMQ qui reçoit des ordres de virement","Client HTTP vers le service des taux de change"],
+        en:["Account entity and the rule \"the balance must never be negative\"","AccountRepository interface, defined and used by the domain","REST controller POST /transfers","JPA implementation of AccountRepository","Computing the margin of a financing deal","TransferUseCase interface, called from outside","RabbitMQ listener receiving transfer orders","HTTP client for the exchange-rate service"]}},
+{id:"K2", s:"K", type:"text", pts:3,
+ q:{fr:"Expliquez simplement l'architecture hexagonale à quelqu'un qui ne la connaît pas : son principe, ce qu'elle apporte, et un cas où vous ne la recommanderiez pas.",
+    en:"Explain hexagonal architecture simply to someone who does not know it: its principle, what it brings, and a case where you would not recommend it."}},
+{id:"K3", s:"K", type:"text", pts:3,
+ q:{fr:"Une équipe de 8 développeurs maintient un monolithe qui fonctionne et évolue souvent. Le manager propose de le découper en microservices. Que lui répondez-vous ? Donnez les critères qui justifient des microservices, et ceux qui montrent qu'ils ne sont pas raisonnables.",
+    en:"A team of 8 developers maintains a monolith that works and changes often. The manager suggests splitting it into microservices. What do you answer? Give the criteria that justify microservices, and those that show they are not reasonable."}},
+{id:"K4", s:"K", type:"text", pts:4, anim:"saga",
+ q:{fr:"Lance l'animation. Le service A (commandes) appelle B (stock), qui enregistre la réservation, puis C (paiement), qui échoue. D n'est jamais appelé. Comment garantissez-vous la cohérence des données entre ces services ? Décrivez le mécanisme, ce que fait A après l'échec de C, et comment vous évitez de traiter deux fois le même message en cas de rejeu.",
+    en:"Start the animation. Service A (orders) calls B (stock), which saves the reservation, then C (payment), which fails. D is never called. How do you guarantee data consistency across these services? Describe the mechanism, what A does after C fails, and how you avoid processing the same message twice when it is replayed."}},
+{id:"K5", s:"K", type:"qcm", pts:2,
+ q:{fr:"Un endpoint REST doit changer de contrat (un champ renommé, un autre devient obligatoire). Il est appelé par une dizaine de services d'autres équipes. Que faites-vous ?",
+    en:"A REST endpoint must change its contract (a renamed field, another one becomes mandatory). It is called by about ten services owned by other teams. What do you do?"},
+ options:{fr:["Modifier l'endpoint existant et prévenir les équipes par mail.","Publier une nouvelle version (/v2) à côté de l'ancienne, faire migrer les consommateurs, puis déprécier et retirer /v1.","Ajouter un paramètre ?format=new sur l'endpoint existant.","Créer un nouveau microservice pour le nouveau contrat."],
+          en:["Change the existing endpoint and warn the teams by email.","Publish a new version (/v2) next to the old one, get consumers to migrate, then deprecate and remove /v1.","Add a ?format=new parameter to the existing endpoint.","Create a new microservice for the new contract."]}},
+{id:"K6", s:"K", type:"text", pts:2,
+ q:{fr:"Qu'est-ce qu'un DTO ? À quoi sert-il, et pourquoi ne pas renvoyer directement l'entité JPA dans une API REST ?",
+    en:"What is a DTO? What is it for, and why not return the JPA entity directly from a REST API?"}},
+
+// ---------- L. Tests et qualité ----------
+{id:"L1", s:"L", type:"order", pts:2,
+ q:{fr:"Remets dans l'ordre les étapes d'un cycle TDD. Glisse les étapes ou utilise les flèches.",
+    en:"Put the steps of a TDD cycle in order. Drag the steps or use the arrows."},
+ items:{fr:["Refactorer le code sans changer son comportement","Écrire le code minimal qui fait passer le test","Écrire un test qui décrit le comportement attendu","Relancer tous les tests : ils restent verts","Lancer le test et vérifier qu'il échoue pour la bonne raison","Lancer les tests : le nouveau test passe"],
+        en:["Refactor the code without changing its behaviour","Write the minimal code that makes the test pass","Write a test that describes the expected behaviour","Run all the tests again: they stay green","Run the test and check it fails for the right reason","Run the tests: the new test passes"]}},
+{id:"L2", s:"L", type:"text", pts:3,
+ q:{fr:"Vous devez refactorer du code legacy très peu testé (code « spaghetti », métier et technique mélangés). Comment vous y prenez-vous, étape par étape, et comment vous assurez-vous de ne rien casser, notamment quand vous déplacez du code d'un module à un autre ?",
+    en:"You must refactor legacy code with very few tests (\"spaghetti\" code, business and technical concerns mixed). How do you go about it, step by step, and how do you make sure you break nothing, especially when you move code from one module to another?"}},
+{id:"L3", s:"L", type:"text", pts:3,
+ q:{fr:"Vous faites la code review d'un collègue. Que regardez-vous, par ordre de priorité ? Et pour vous, qu'est-ce qu'un code lisible ?",
+    en:"You are reviewing a colleague's code. What do you look at, in order of priority? And what makes code readable, in your view?"}},
+{id:"L4", s:"L", type:"code", pts:3,
+ q:{fr:"Écris un test JUnit 5 paramétré pour la méthode <code>isValid(String)</code> de la question I2 (parenthèses bien formées). Couvre au moins les cas valides, invalides et les cas limites.",
+    en:"Write a parameterised JUnit 5 test for the <code>isValid(String)</code> method from question I2 (well-formed brackets). Cover at least valid, invalid and edge cases."},
+ starter:`class BracketsTest {
+
+    // TODO : test paramétré
+}`},
+
+// ---------- M. Angular ----------
+{id:"M1", s:"M", type:"qcm", pts:1,
+ q:{fr:"Qu'est-ce qu'un <em>signal</em> en Angular ?", en:"What is a <em>signal</em> in Angular?"},
+ options:{fr:["Un flux asynchrone de valeurs dans le temps, auquel on doit s'abonner, comme un Observable.","Une valeur réactive synchrone, qui a toujours une valeur courante et prévient automatiquement ceux qui la lisent quand elle change.","Un événement DOM émis par un composant enfant.","Un mécanisme de communication entre onglets du navigateur."],
+          en:["An asynchronous stream of values over time that you must subscribe to, like an Observable.","A synchronous reactive value that always has a current value and automatically notifies whoever reads it when it changes.","A DOM event emitted by a child component.","A mechanism to communicate between browser tabs."]}},
+{id:"M2", s:"M", type:"qcm", pts:1,
+ q:{fr:"Quel est l'intérêt principal des composants <em>standalone</em> ?", en:"What is the main benefit of <em>standalone</em> components?"},
+ options:{fr:["Ils s'exécutent dans un Web Worker.","Ils déclarent eux-mêmes leurs dépendances (imports) sans NgModule : code plus simple et chargement à la demande plus fin.","Ils n'ont pas de template.","Ils sont obligatoirement en OnPush."],
+          en:["They run in a Web Worker.","They declare their own dependencies (imports) without an NgModule: simpler code and finer lazy loading.","They have no template.","They are always OnPush."]}},
+{id:"M3", s:"M", type:"qcm", pts:1,
+ q:{fr:"Avec le nouveau <em>control flow</em> (Angular 17+), quel élément est obligatoire dans ce bloc ?", en:"With the new <em>control flow</em> (Angular 17+), which element is mandatory in this block?"},
+ code:`@for (item of items; ???) {
+  <li>{{ item.name }}</li>
+} @empty {
+  <li>Aucun élément</li>
+}`,
+ options:{fr:["index as i","track item.id (ou une autre expression d'identité)","let first = $first","async"],
+          en:["index as i","track item.id (or another identity expression)","let first = $first","async"]}},
+{id:"M4", s:"M", type:"qcm", pts:1,
+ q:{fr:"Un composant est en <code>ChangeDetectionStrategy.OnPush</code>. Dans quel cas n'est-il PAS revérifié ?", en:"A component uses <code>ChangeDetectionStrategy.OnPush</code>. In which case is it NOT re-checked?"},
+ options:{fr:["Une de ses entrées (@Input) reçoit une nouvelle référence.","Un événement est déclenché dans son template.","Un signal lu dans son template change.","Le parent modifie une propriété à l'intérieur du même objet passé en entrée (mutation, même référence)."],
+          en:["One of its inputs (@Input) receives a new reference.","An event fires in its template.","A signal read in its template changes.","The parent changes a property inside the same object passed as input (mutation, same reference)."]}},
+{id:"M5", s:"M", type:"qcm", pts:1,
+ q:{fr:"Un composant injecte <code>CartService</code>. Comment Angular choisit-il l'instance ?", en:"A component injects <code>CartService</code>. How does Angular pick the instance?"},
+ options:{fr:["Il crée toujours une nouvelle instance par composant.","Il remonte l'arbre des injecteurs : le composant, ses parents, puis l'injecteur racine (providedIn: 'root') ; le premier fournisseur trouvé gagne.","Il prend la dernière instance créée dans l'application.","Il cherche d'abord dans l'injecteur racine, puis dans le composant."],
+          en:["It always creates a new instance per component.","It walks up the injector tree: the component, its parents, then the root injector (providedIn: 'root'); the first provider found wins.","It takes the last instance created in the application.","It looks in the root injector first, then in the component."]}},
+{id:"M6", s:"M", type:"qcm", pts:1, anim:"marbles",
+ q:{fr:"Clique plusieurs fois sur « Clic » dans l'animation, vite puis lentement. Chaque clic lance un appel HTTP de 2 secondes. Les opérateurs X et Y sont switchMap et exhaustMap, dans un ordre inconnu. Lequel est lequel, et lequel faut-il pour un bouton « Payer » ?",
+    en:"Click \"Click\" several times in the animation, quickly then slowly. Each click starts a 2-second HTTP call. Operators X and Y are switchMap and exhaustMap, in an unknown order. Which is which, and which one should a \"Pay\" button use?"},
+ options:{fr:["X = switchMap, Y = exhaustMap ; pour « Payer », Y (exhaustMap) : les clics pendant l'appel sont ignorés.","X = exhaustMap, Y = switchMap ; pour « Payer », X (exhaustMap).","X = switchMap, Y = exhaustMap ; pour « Payer », X (switchMap) : on garde le dernier clic.","Les deux se comportent comme mergeMap."],
+          en:["X = switchMap, Y = exhaustMap; for \"Pay\", Y (exhaustMap): clicks during the call are ignored.","X = exhaustMap, Y = switchMap; for \"Pay\", X (exhaustMap).","X = switchMap, Y = exhaustMap; for \"Pay\", X (switchMap): the last click wins.","Both behave like mergeMap."]}},
+
+// ---------- N. IA ----------
+{id:"N1", s:"N", type:"text", pts:2,
+ q:{fr:"Comment utilisez-vous l'IA dans votre travail de développeur (chat, agent, autocomplétion) ? Donnez un exemple concret, ses limites, et comment vous vérifiez ce qu'elle produit.",
+    en:"How do you use AI in your work as a developer (chat, agent, autocompletion)? Give a concrete example, its limits, and how you check what it produces."}},
+{id:"N2", s:"N", type:"multi", pts:2,
+ q:{fr:"Un assistant IA a généré ce code pour une recherche de clients. Coche les problèmes réels.", en:"An AI assistant generated this code for a customer search. Tick the real problems."},
+ code:`@Transactional
+private List<Customer> search(String name) {
+    String sql = "SELECT * FROM customer WHERE name = '" + name + "'";
+    return jdbcTemplate.query(sql, new CustomerRowMapper());
+}`,
+ options:{fr:["Injection SQL : le paramètre est concaténé dans la requête.","@Transactional sur une méthode private est ignoré.","jdbcTemplate.query n'existe pas.","SELECT * ramène toutes les colonnes, même inutiles.","Un RowMapper ne peut pas être instancié avec new."],
+          en:["SQL injection: the parameter is concatenated into the query.","@Transactional on a private method is ignored.","jdbcTemplate.query does not exist.","SELECT * fetches every column, even unused ones.","A RowMapper cannot be instantiated with new."]}},
+{id:"N3", s:"N", type:"multi", pts:2,
+ q:{fr:"Chez un client bancaire, que pouvez-vous coller dans un outil d'IA public (non validé par le client) ?", en:"At a banking client, what can you paste into a public AI tool (not approved by the client)?"},
+ options:{fr:["Une stack trace contenant des noms de clients et des montants.","Le code source d'un service du client.","Une question générale, sans code ni donnée du client (« différence entre switchMap et exhaustMap »).","Le fichier application.yml avec les mots de passe de recette.","Le schéma de la base du client, après avoir renommé les tables."],
+          en:["A stack trace containing customer names and amounts.","The source code of one of the client's services.","A general question, with no client code or data (\"difference between switchMap and exhaustMap\").","The application.yml file with the test environment passwords.","The client's database schema, after renaming the tables."]}}
 ];

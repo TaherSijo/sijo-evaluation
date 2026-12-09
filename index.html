@@ -116,6 +116,45 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .end .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:var(--okbg);color:var(--ok)}
 .end .ic.red{background:var(--redbg);color:var(--red)}
 .end svg{width:32px;height:32px}
+.qkind{display:inline-block;font-size:13.5px;font-weight:700;color:var(--acc);margin-left:4px}
+.edstat{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;margin:6px 0 0;padding:7px 10px;border-radius:8px;background:var(--soft);color:var(--mute)}
+.edstat.ok{background:var(--okbg);color:var(--ok)}.edstat.ko{background:var(--redbg);color:var(--red)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.zone,.pool{border:2px dashed #b9cbe9;border-radius:12px;padding:10px;min-height:96px;background:var(--soft);transition:border-color .15s,background .15s}
+.zone h4{margin:0 0 8px;font-size:14px;color:var(--b2)}
+.zone.over,.pool.over,.zone.target{border-color:var(--acc);background:var(--acc2)}
+.pool{min-height:60px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pool:empty::before{content:attr(data-empty);color:var(--mute);font-size:13.5px}
+.zone .chips{display:flex;flex-direction:column;gap:6px}
+.chipi{display:block;text-align:left;width:100%;font:600 14px/1.35 Manrope,sans-serif;background:#fff;border:1.5px solid #c9d7ee;border-radius:9px;padding:8px 10px;cursor:grab;color:var(--ink)}
+.pool .chipi{width:auto;max-width:100%}
+.chipi.sel{border-color:var(--acc);box-shadow:0 0 0 3px #bcd3ff}
+.chipi.dragging{opacity:.4}
+.olist{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:o}
+.olist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:grab}
+.olist li::before{counter-increment:o;content:counter(o);display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--b2);color:#fff;font-weight:800}
+.olist li.over{border-color:var(--acc);background:var(--acc2)}
+.olist .mv{display:flex;gap:4px}.olist .mv button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--b2)}
+.anim{background:#0e1e3d;border-radius:12px;padding:14px;margin:0 0 14px;color:#e6edff}
+.anim .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.anim .ctl button{font:700 14px Manrope,sans-serif;background:#2f6fed;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:38px}
+.anim .ctl button.sec{background:rgba(255,255,255,.12)}
+.anim svg{width:100%;height:auto;display:block}
+.anim .cap{font-size:13.5px;color:#c4d5fa;margin:8px 0 0;min-height:1.4em}
+.svc rect{fill:#16336b;stroke:#5aa2ff;stroke-width:2;transition:fill .3s,stroke .3s}
+.svc text{fill:#fff;font:700 15px Manrope,sans-serif;text-anchor:middle}
+.svc.ok rect{fill:#0f5a3f;stroke:#4fd39a}.svc.ko rect{fill:#6b1a20;stroke:#ff7b82}.svc.off{opacity:.35}
+.flow{stroke:#8fd3ff;stroke-width:3;fill:none;stroke-dasharray:6 6;opacity:0;transition:opacity .3s}.flow.on{opacity:1;animation:dash 1s linear infinite}.flow.ko{stroke:#ff7b82}.flow.ok{stroke:#4fd39a}
+.lbl2{fill:#c4d5fa;font:600 12.5px Manrope,sans-serif;opacity:0;transition:opacity .3s}.lbl2.on{opacity:1}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.mrow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.mrow b{font-size:13.5px}
+.mtrack{position:relative;height:30px;border-bottom:2px solid rgba(255,255,255,.25)}
+.mtrack .mb{position:absolute;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#8fd3ff;display:grid;place-items:center;font:800 11px Manrope,sans-serif;color:#0e1e3d}
+.mtrack .bar{position:absolute;top:10px;height:10px;border-radius:5px;background:#2f6fed}
+.mtrack .bar.cut{background:#ff7b82}.mtrack .bar.done{background:#4fd39a}
+.mtrack .ign{position:absolute;top:-12px;z-index:2;margin-left:-6px;color:#ff9aa0;font:800 15px Manrope,sans-serif}
+@media(prefers-reduced-motion:reduce){.flow.on{animation:none}}
 .hidden{display:none!important}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}nav.toc a{flex:none;display:flex}nav.toc .mini{display:none}.bar .t{display:none}}
 @media(max-width:600px){.bar{gap:8px}.bar img{height:28px}.timer{font-size:15px;padding:6px 10px}.hbtn .tx{display:none}.sec-h h2{font-size:21px}.mk .tx{display:none}}
@@ -129,7 +168,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div class="t" data-t="title"></div>
     <div class="seg" id="langTop" role="group" aria-label="Langue / Language"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
     <button class="chip hbtn hidden" id="btnMarked" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="tx" data-t="marked"></span> <b id="nMarked">0</b></button>
-    <div class="timer hidden" id="timer">2:00:00</div>
+    <div class="timer hidden" id="timer">2:30:00</div>
     <button class="chip hbtn stop hidden" id="btnStop"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span class="tx" data-t="stop"></span></button>
   </div>
   <div class="pbar"><i id="pfill"></i></div>
@@ -190,27 +229,39 @@ td.n,th.n{text-align:right;white-space:nowrap}
 // Questions de l'évaluation technique Java, en français et en anglais.
 // Ce fichier part dans la page du candidat : il ne contient AUCUNE réponse.
 // Les réponses et le barème sont dans private/answers.js (référence uniquement).
-// type : "qcm" (une réponse), "multi" (plusieurs réponses), "text", "code" (éditeur Java), "stack"
+// type : "qcm" (une réponse), "multi" (plusieurs réponses), "text", "code" (éditeur Java), "stack",
+//        "classify" (glisser chaque élément dans une zone), "order" (remettre des étapes dans l'ordre)
+// anim : animation interactive affichée au-dessus de la question ("saga", "marbles").
 // code : extrait affiché au-dessus de la réponse ; starter : code de départ dans l'éditeur.
 const SECTIONS = [
-  {id:"A", minutes:12, title:{fr:"Java moderne (8 → 25)", en:"Modern Java (8 → 25)"}},
-  {id:"B", minutes:14, title:{fr:"JVM, mémoire et performance", en:"JVM, memory and performance"}},
-  {id:"C", minutes:12, title:{fr:"Concurrence et virtual threads", en:"Concurrency and virtual threads"}},
-  {id:"D", minutes:8,  title:{fr:"Design patterns et conception", en:"Design patterns and design"}},
-  {id:"E", minutes:16, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
-  {id:"F", minutes:16, title:{fr:"Persistance : JPA, Hibernate, SQL", en:"Persistence: JPA, Hibernate, SQL"}},
-  {id:"G", minutes:12, title:{fr:"Lire une stack trace", en:"Reading a stack trace"}},
-  {id:"H", minutes:10, title:{fr:"HTTP, Kafka, cloud et CI", en:"HTTP, Kafka, cloud and CI"}},
-  {id:"I", minutes:20, title:{fr:"Algorithmique", en:"Algorithms"}}
+  {id:"A", minutes:14, title:{fr:"Java moderne (8 → 25)", en:"Modern Java (8 → 25)"}},
+  {id:"J", minutes:12, title:{fr:"Pièges du langage Java", en:"Java language traps"}},
+  {id:"B", minutes:10, title:{fr:"JVM, mémoire et performance", en:"JVM, memory and performance"}},
+  {id:"C", minutes:10, title:{fr:"Concurrence et virtual threads", en:"Concurrency and virtual threads"}},
+  {id:"D", minutes:6,  title:{fr:"Design patterns et conception", en:"Design patterns and design"}},
+  {id:"E", minutes:20, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
+  {id:"F", minutes:12, title:{fr:"Persistance : JPA, Hibernate, SQL", en:"Persistence: JPA, Hibernate, SQL"}},
+  {id:"G", minutes:10, title:{fr:"Lire une stack trace", en:"Reading a stack trace"}},
+  {id:"H", minutes:6,  title:{fr:"HTTP, Kafka, cloud et CI", en:"HTTP, Kafka, cloud and CI"}},
+  {id:"K", minutes:14, title:{fr:"Architecture et microservices", en:"Architecture and microservices"}},
+  {id:"L", minutes:10, title:{fr:"Tests, qualité et refactoring", en:"Testing, quality and refactoring"}},
+  {id:"M", minutes:6,  title:{fr:"Angular", en:"Angular"}},
+  {id:"N", minutes:6,  title:{fr:"IA dans le développement", en:"AI in software development"}},
+  {id:"I", minutes:14, title:{fr:"Algorithmique", en:"Algorithms"}}
 ];
 
 const QUESTIONS = [
 // ---------- A. Java moderne ----------
-{id:"A1", s:"A", type:"multi", pts:1,
- q:{fr:"Parmi ces versions de Java, lesquelles sont des versions LTS ?",
-    en:"Which of these Java versions are LTS releases?"},
- options:{fr:["Java 8","Java 11","Java 17","Java 21","Java 22","Java 25"],
-          en:["Java 8","Java 11","Java 17","Java 21","Java 22","Java 25"]}},
+{id:"A1", s:"A", type:"qcm", pts:1,
+ q:{fr:"Un record redéfinit son accesseur. Qu'affiche ce code ?",
+    en:"A record overrides its accessor. What does this code print?"},
+ code:`record Person(String name, int age) {
+    public String name() { return name.toUpperCase(); }
+}
+var p = new Person("ana", 30);
+System.out.println(p.name() + " " + p);`,
+ options:{fr:["ANA Person[name=ANA, age=30]","ANA Person[name=ana, age=30]","ana Person[name=ana, age=30]","Erreur de compilation : on ne peut pas redéfinir l'accesseur d'un record"],
+          en:["ANA Person[name=ANA, age=30]","ANA Person[name=ana, age=30]","ana Person[name=ana, age=30]","Compilation error: a record accessor cannot be overridden"]}},
 {id:"A2", s:"A", type:"text", pts:3,
  q:{fr:"Quelles sont les nouveautés majeures de Java 21 ? Cite-en au moins quatre et explique en une phrase l'intérêt de chacune.",
     en:"What are the major new features of Java 21? Name at least four and explain in one sentence why each one matters."}},
@@ -247,6 +298,57 @@ static double area(Shape s) {
 {id:"A5", s:"A", type:"text", pts:1,
  q:{fr:"Quels sont les différents types d'exceptions en Java ? Décris la hiérarchie et dis quand tu utilises chacun.",
     en:"What are the different kinds of exceptions in Java? Describe the hierarchy and say when you use each one."}},
+
+{id:"A6", s:"A", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce text block ?", en:"What does this text block print?"},
+ code:`String t = """
+    Hello\\
+    World
+    """;
+System.out.print(t);`,
+ options:{fr:["« Hello » et « World » sur deux lignes","« Hello World » puis un saut de ligne","« HelloWorld » puis un saut de ligne","Erreur de compilation"],
+          en:["\"Hello\" and \"World\" on two lines","\"Hello World\" followed by a line break","\"HelloWorld\" followed by a line break","Compilation error"]}},
+{id:"A7", s:"A", type:"qcm", pts:1,
+ q:{fr:"Que vaut <code>r</code> ?", en:"What is the value of <code>r</code>?"},
+ code:`int day = 3;
+String r = switch (day) {
+    case 1, 7 -> "week-end";
+    default -> {
+        String x = "semaine";
+        yield x.toUpperCase();
+    }
+};`,
+ options:{fr:["semaine","SEMAINE","Erreur de compilation : il faut un return dans le bloc","Erreur de compilation : default est interdit dans une switch expression"],
+          en:["semaine","SEMAINE","Compilation error: the block needs a return","Compilation error: default is not allowed in a switch expression"]}},
+{id:"A8", s:"A", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il avec ce switch sur des types ?", en:"What happens with this type switch?"},
+ code:`Object o = 42;
+String r = switch (o) {
+    case Number n  -> "nombre";
+    case Integer i -> "entier";
+    default        -> "autre";
+};`,
+ options:{fr:["r vaut « nombre »","r vaut « entier »","Erreur de compilation","r vaut « autre »"],
+          en:["r is \"nombre\"","r is \"entier\"","Compilation error","r is \"autre\""]}},
+{id:"A9", s:"A", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce code (Java 21) ?", en:"What does this code print (Java 21)?"},
+ code:`List<Integer> l = new ArrayList<>(List.of(1, 2, 3));
+l.addFirst(0);
+System.out.println(l.reversed() + " " + l.getLast());`,
+ options:{fr:["[3, 2, 1, 0] 3","[3, 2, 1, 0] 0","Erreur de compilation : addFirst n'existe pas sur List","UnsupportedOperationException"],
+          en:["[3, 2, 1, 0] 3","[3, 2, 1, 0] 0","Compilation error: addFirst does not exist on List","UnsupportedOperationException"]}},
+{id:"A10", s:"A", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il à la compilation ?", en:"What happens at compile time?"},
+ code:`interface Greeter {
+    private String prefix() { return "Bonjour "; }
+    default String greet(String n) { return prefix() + n; }
+    static Greeter create() { return new Greeter() {}; }
+}
+Greeter g = Greeter.create();
+System.out.println(g.greet("Ana"));   // ligne X
+Greeter h = g.create();               // ligne Y`,
+ options:{fr:["Tout compile","Erreur à la ligne X","Erreur à la ligne Y","Erreur : une interface ne peut pas avoir de méthode private"],
+          en:["Everything compiles","Error on line X","Error on line Y","Error: an interface cannot have a private method"]}},
 
 // ---------- B. JVM ----------
 {id:"B1", s:"B", type:"text", pts:3,
@@ -405,6 +507,91 @@ public class ImportService {
   "The nearest one in the dependency tree (\"nearest wins\"); at equal depth, the first one declared.",
   "Both, loaded by different classloaders.",
   "Neither: the build fails until the conflict is resolved."]}},
+
+{id:"E6", s:"E", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il si on met <code>@Transactional</code> sur une méthode <code>private</code> d'un bean Spring (proxy par défaut) ?",
+    en:"What happens if you put <code>@Transactional</code> on a <code>private</code> method of a Spring bean (default proxy mode)?"},
+ options:{fr:["La transaction fonctionne normalement.","L'annotation est ignorée : le proxy ne peut pas intercepter une méthode private.","Le démarrage de l'application échoue.","Elle ne fonctionne que si la méthode est appelée depuis la même classe."],
+          en:["The transaction works normally.","The annotation is ignored: the proxy cannot intercept a private method.","The application fails to start.","It only works when the method is called from the same class."]}},
+{id:"E7", s:"E", type:"qcm", pts:1,
+ q:{fr:"Que vaut le champ <code>url</code> après le démarrage ?", en:"What is the value of the <code>url</code> field after startup?"},
+ code:`@Component
+public class Config {
+    @Value("\${api.url}")
+    private static String url;
+}`,
+ options:{fr:["La valeur de api.url","null : Spring n'injecte pas les champs static","Le texte « \${api.url} »","Le démarrage échoue"],
+          en:["The value of api.url","null: Spring does not inject static fields","The text \"\${api.url}\"","Startup fails"]}},
+{id:"E8", s:"E", type:"qcm", pts:1,
+ q:{fr:"Deux beans du même type : l'un porte <code>@Primary</code>, et le point d'injection porte <code>@Qualifier(\"autre\")</code>. Lequel est injecté ?",
+    en:"Two beans of the same type: one has <code>@Primary</code>, and the injection point has <code>@Qualifier(\"autre\")</code>. Which one is injected?"},
+ options:{fr:["Le bean @Primary, il est prioritaire sur tout.","Le bean « autre » : @Qualifier est explicite, @Primary n'est qu'un choix par défaut.","Aucun : NoUniqueBeanDefinitionException.","Cela dépend de l'ordre de déclaration des beans."],
+          en:["The @Primary bean, it always wins.","The \"autre\" bean: @Qualifier is explicit, @Primary is only a default.","Neither: NoUniqueBeanDefinitionException.","It depends on the order the beans are declared."]}},
+{id:"E9", s:"E", type:"qcm", pts:2,
+ q:{fr:"La banque est injoignable et <code>pay</code> lève l'IOException. Quel est l'état de la base ?",
+    en:"The bank cannot be reached and <code>pay</code> throws the IOException. What is the state of the database?"},
+ code:`@Transactional
+public void pay(Order order) throws IOException {
+    repo.save(order);
+    throw new IOException("Banque injoignable");
+}`,
+ options:{fr:["Rollback : la commande n'est pas enregistrée.","Commit : la commande est enregistrée malgré l'exception, car une exception checked ne déclenche pas de rollback.","Cela dépend du niveau d'isolation.","La transaction reste ouverte jusqu'au timeout."],
+          en:["Rollback: the order is not saved.","Commit: the order is saved despite the exception, because a checked exception does not trigger a rollback.","It depends on the isolation level.","The transaction stays open until it times out."]}},
+{id:"E10", s:"E", type:"qcm", pts:2,
+ q:{fr:"Que se passe-t-il au démarrage de l'application ?", en:"What happens when the application starts?"},
+ code:`@Service
+public class ApiClient {
+    @Value("\${api.url}")
+    private String url;
+    private final URI uri;
+
+    public ApiClient() {
+        this.uri = URI.create(url);
+    }
+}`,
+ options:{fr:["Tout fonctionne : url est injecté avant le constructeur.","Le démarrage échoue (NullPointerException) : le champ est injecté après le constructeur, url vaut donc null.","uri vaut « \${api.url} ».","Erreur de compilation : un champ final doit être injecté."],
+          en:["It works: url is injected before the constructor.","Startup fails (NullPointerException): the field is injected after the constructor, so url is null.","uri is \"\${api.url}\".","Compilation error: a final field must be injected."]}},
+{id:"E11", s:"E", type:"qcm", pts:2,
+ q:{fr:"<code>compute()</code> est appelée depuis un autre bean, avec <code>@EnableAsync</code> activé. Que se passe-t-il ?",
+    en:"<code>compute()</code> is called from another bean, with <code>@EnableAsync</code> enabled. What happens?"},
+ code:`// AsyncService
+@Async
+public String compute() {
+    return "ok";
+}
+
+// Appelant
+String r = asyncService.compute();
+System.out.println(r.length());`,
+ options:{fr:["Affiche 2.","NullPointerException : le proxy rend la main tout de suite et renvoie null, car le type de retour n'est pas un Future.","L'appelant attend la fin de compute() puis affiche 2.","Erreur de compilation : une méthode @Async doit renvoyer void."],
+          en:["Prints 2.","NullPointerException: the proxy returns immediately with null, because the return type is not a Future.","The caller waits for compute() to finish, then prints 2.","Compilation error: an @Async method must return void."]}},
+{id:"E12", s:"E", type:"text", pts:6,
+ q:{fr:"Étude de cas : un virement bancaire. Réponds aux quatre questions, en les numérotant.<br>1. Le contrôleur appelle <code>transfer(...)</code>. Le virement est-il enregistré en base ? Pourquoi ?<br>2. On corrige en appelant directement <code>doTransfer</code> depuis le contrôleur. Le solde est insuffisant : quel est l'état de la base après l'exception ?<br>3. Deux virements partent du même compte au même moment. Que peut-il se passer, et comment l'éviter ?<br>4. Que changerais-tu dans ce code ?",
+    en:"Case study: a bank transfer. Answer the four questions, numbering them.<br>1. The controller calls <code>transfer(...)</code>. Is the transfer saved in the database? Why?<br>2. We fix it by calling <code>doTransfer</code> directly from the controller. The balance is insufficient: what is the state of the database after the exception?<br>3. Two transfers leave the same account at the same moment. What can happen, and how do you prevent it?<br>4. What would you change in this code?"},
+ code:`@Service
+public class TransferService {
+
+    @Autowired
+    AccountRepository repo;
+
+    public void transfer(Long fromId, Long toId, BigDecimal amount)
+            throws InsufficientFundsException {
+        doTransfer(fromId, toId, amount);
+    }
+
+    @Transactional
+    public void doTransfer(Long fromId, Long toId, BigDecimal amount)
+            throws InsufficientFundsException {
+        Account from = repo.findById(fromId).orElseThrow();
+        Account to = repo.findById(toId).orElseThrow();
+
+        from.setBalance(from.getBalance().subtract(amount));
+        if (from.getBalance().signum() < 0) {
+            throw new InsufficientFundsException(); // exception checked
+        }
+        to.setBalance(to.getBalance().add(amount));
+    }
+}`},
 
 // ---------- F. Persistance ----------
 {id:"F1", s:"F", type:"text", pts:4,
@@ -568,20 +755,212 @@ Found one Java-level deadlock:
     public LruCache(int capacity) { }
     public V get(K key) { }
     public void put(K key, V value) { }
-}`}
+}`},
+
+// ---------- J. Pièges du langage ----------
+{id:"J1", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que renvoie <code>test()</code> ?", en:"What does <code>test()</code> return?"},
+ code:`int test() {
+    try {
+        return 1;
+    } finally {
+        return 2;
+    }
+}`,
+ options:{fr:["1","2","Erreur de compilation : deux return","Une exception"],
+          en:["1","2","Compilation error: two returns","An exception"]}},
+{id:"J2", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que se passe-t-il avec <code>Arrays.asList(1, 2, 3).add(4)</code> ?", en:"What happens with <code>Arrays.asList(1, 2, 3).add(4)</code>?"},
+ options:{fr:["La liste devient [1, 2, 3, 4].","UnsupportedOperationException : la liste a une taille fixe.","Erreur de compilation.","add renvoie false sans rien modifier."],
+          en:["The list becomes [1, 2, 3, 4].","UnsupportedOperationException: the list has a fixed size.","Compilation error.","add returns false and changes nothing."]}},
+{id:"J3", s:"J", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce code ?", en:"What does this code print?"},
+ code:`String s = "hello";
+s.concat(" world");
+s.replace("h", "H");
+s.toUpperCase();
+System.out.println(s);`,
+ options:{fr:["HELLO WORLD","Hello world","hello","hello world"],
+          en:["HELLO WORLD","Hello world","hello","hello world"]}},
+{id:"J4", s:"J", type:"qcm", pts:1,
+ q:{fr:"Quelles lignes compilent ?", en:"Which lines compile?"},
+ code:`short s = 1;
+s = s + 1;   // ligne 1
+s += 1;      // ligne 2`,
+ options:{fr:["Les deux","Aucune","Seulement la ligne 1","Seulement la ligne 2"],
+          en:["Both","Neither","Only line 1","Only line 2"]}},
+{id:"J5", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que vaut <code>i</code> après <code>int i = 5; i = i++;</code> ?", en:"What is <code>i</code> after <code>int i = 5; i = i++;</code>?"},
+ options:{fr:["5","6","4","Comportement indéfini"], en:["5","6","4","Undefined behaviour"]}},
+{id:"J6", s:"J", type:"qcm", pts:1,
+ q:{fr:"Qu'affiche ce code ?", en:"What does this code print?"},
+ code:`class A {
+    static String s() { return "A"; }
+    String i() { return "A"; }
+}
+class B extends A {
+    static String s() { return "B"; }
+    String i() { return "B"; }
+}
+A x = new B();
+System.out.println(x.s() + x.i());`,
+ options:{fr:["AA","AB","BA","BB"], en:["AA","AB","BA","BB"]}},
+{id:"J7", s:"J", type:"qcm", pts:1,
+ q:{fr:"<code>Parent</code> et <code>Child</code> déclarent chacun un champ <code>name</code>. Avec <code>Parent p = new Child();</code>, quel champ lit <code>p.name</code> ?",
+    en:"<code>Parent</code> and <code>Child</code> each declare a <code>name</code> field. With <code>Parent p = new Child();</code>, which field does <code>p.name</code> read?"},
+ options:{fr:["Celui de Child, comme pour les méthodes.","Celui de Parent : les champs ne sont pas polymorphes.","Erreur de compilation : champ ambigu.","Le premier initialisé."],
+          en:["Child's, as with methods.","Parent's: fields are not polymorphic.","Compilation error: ambiguous field.","Whichever is initialised first."]}},
+{id:"J8", s:"J", type:"qcm", pts:1,
+ q:{fr:"Une classe implémente deux interfaces qui ont la même méthode <code>default</code>. Que se passe-t-il ?",
+    en:"A class implements two interfaces that have the same <code>default</code> method. What happens?"},
+ options:{fr:["La première interface déclarée gagne.","Erreur de compilation tant que la classe ne redéfinit pas la méthode (elle peut appeler InterfaceA.super.methode()).","Erreur à l'exécution au premier appel.","La dernière interface déclarée gagne."],
+          en:["The first interface declared wins.","Compilation error until the class overrides the method (it can call InterfaceA.super.method()).","Runtime error on the first call.","The last interface declared wins."]}},
+{id:"J9", s:"J", type:"qcm", pts:1,
+ q:{fr:"Que contient la liste après <code>remove(1)</code> ?", en:"What does the list contain after <code>remove(1)</code>?"},
+ code:`List<Integer> list = new ArrayList<>(List.of(10, 20, 30));
+list.remove(1);`,
+ options:{fr:["[10, 20, 30] : la valeur 1 n'existe pas","[20, 30]","[10, 30]","Erreur de compilation : appel ambigu"],
+          en:["[10, 20, 30]: the value 1 does not exist","[20, 30]","[10, 30]","Compilation error: ambiguous call"]}},
+{id:"J10", s:"J", type:"qcm", pts:1,
+ q:{fr:"<code>List&lt;Object&gt; list = new ArrayList&lt;String&gt;();</code> compile-t-il ?", en:"Does <code>List&lt;Object&gt; list = new ArrayList&lt;String&gt;();</code> compile?"},
+ options:{fr:["Oui, car String hérite d'Object.","Non : les generics sont invariants ; il faudrait List<? extends Object>.","Oui, avec un avertissement unchecked.","Non, car ArrayList n'implémente pas List<Object>."],
+          en:["Yes, because String extends Object.","No: generics are invariant; you would need List<? extends Object>.","Yes, with an unchecked warning.","No, because ArrayList does not implement List<Object>."]}},
+{id:"J11", s:"J", type:"qcm", pts:1,
+ q:{fr:"Ce multi-catch compile-t-il ?", en:"Does this multi-catch compile?"},
+ code:`try {
+    Files.readString(Path.of("a.txt"));
+} catch (FileNotFoundException | IOException e) {
+    System.out.println("erreur");
+}`,
+ options:{fr:["Oui","Non : FileNotFoundException est une sous-classe d'IOException","Oui, avec un avertissement","Erreur seulement si le fichier n'existe pas"],
+          en:["Yes","No: FileNotFoundException is a subclass of IOException","Yes, with a warning","Error only if the file does not exist"]}},
+{id:"J12", s:"J", type:"code", pts:4,
+ q:{fr:"Réponds en commentaire aux questions 1 et 2, puis réécris la méthode (question 3).<br>1. Le fichier n'existe pas : que se passe-t-il exactement ?<br>2. Quels problèmes de gestion d'erreur vois-tu ?<br>3. Réécris la méthode en Java moderne.",
+    en:"Answer questions 1 and 2 in comments, then rewrite the method (question 3).<br>1. The file does not exist: what exactly happens?<br>2. Which error-handling problems do you see?<br>3. Rewrite the method in modern Java."},
+ code:`public String readFirstLine(String path) {
+    BufferedReader br = null;
+    try {
+        br = new BufferedReader(new FileReader(path));
+        return br.readLine();
+    } catch (IOException e) {
+        e.printStackTrace();
+        return null;
+    } finally {
+        try {
+            br.close();
+        } catch (IOException e) {
+        }
+    }
+}`},
+
+// ---------- K. Architecture ----------
+{id:"K1", s:"K", type:"classify", pts:4,
+ q:{fr:"Architecture hexagonale : range chaque élément d'un service de virement dans la bonne zone. Glisse les étiquettes, ou clique sur une étiquette puis sur une zone.",
+    en:"Hexagonal architecture: put each element of a transfer service in the right zone. Drag the labels, or click a label and then a zone."},
+ zones:{fr:["Domaine (cœur métier)","Port (interface)","Adaptateur"], en:["Domain (business core)","Port (interface)","Adapter"]},
+ items:{fr:["Entité Account et règle « le solde ne doit jamais être négatif »","Interface AccountRepository, définie et utilisée par le domaine","Contrôleur REST POST /transfers","Implémentation JPA d'AccountRepository","Calcul de la marge d'un financement","Interface TransferUseCase, appelée par l'extérieur","Listener RabbitMQ qui reçoit des ordres de virement","Client HTTP vers le service des taux de change"],
+        en:["Account entity and the rule \"the balance must never be negative\"","AccountRepository interface, defined and used by the domain","REST controller POST /transfers","JPA implementation of AccountRepository","Computing the margin of a financing deal","TransferUseCase interface, called from outside","RabbitMQ listener receiving transfer orders","HTTP client for the exchange-rate service"]}},
+{id:"K2", s:"K", type:"text", pts:3,
+ q:{fr:"Expliquez simplement l'architecture hexagonale à quelqu'un qui ne la connaît pas : son principe, ce qu'elle apporte, et un cas où vous ne la recommanderiez pas.",
+    en:"Explain hexagonal architecture simply to someone who does not know it: its principle, what it brings, and a case where you would not recommend it."}},
+{id:"K3", s:"K", type:"text", pts:3,
+ q:{fr:"Une équipe de 8 développeurs maintient un monolithe qui fonctionne et évolue souvent. Le manager propose de le découper en microservices. Que lui répondez-vous ? Donnez les critères qui justifient des microservices, et ceux qui montrent qu'ils ne sont pas raisonnables.",
+    en:"A team of 8 developers maintains a monolith that works and changes often. The manager suggests splitting it into microservices. What do you answer? Give the criteria that justify microservices, and those that show they are not reasonable."}},
+{id:"K4", s:"K", type:"text", pts:4, anim:"saga",
+ q:{fr:"Lance l'animation. Le service A (commandes) appelle B (stock), qui enregistre la réservation, puis C (paiement), qui échoue. D n'est jamais appelé. Comment garantissez-vous la cohérence des données entre ces services ? Décrivez le mécanisme, ce que fait A après l'échec de C, et comment vous évitez de traiter deux fois le même message en cas de rejeu.",
+    en:"Start the animation. Service A (orders) calls B (stock), which saves the reservation, then C (payment), which fails. D is never called. How do you guarantee data consistency across these services? Describe the mechanism, what A does after C fails, and how you avoid processing the same message twice when it is replayed."}},
+{id:"K5", s:"K", type:"qcm", pts:2,
+ q:{fr:"Un endpoint REST doit changer de contrat (un champ renommé, un autre devient obligatoire). Il est appelé par une dizaine de services d'autres équipes. Que faites-vous ?",
+    en:"A REST endpoint must change its contract (a renamed field, another one becomes mandatory). It is called by about ten services owned by other teams. What do you do?"},
+ options:{fr:["Modifier l'endpoint existant et prévenir les équipes par mail.","Publier une nouvelle version (/v2) à côté de l'ancienne, faire migrer les consommateurs, puis déprécier et retirer /v1.","Ajouter un paramètre ?format=new sur l'endpoint existant.","Créer un nouveau microservice pour le nouveau contrat."],
+          en:["Change the existing endpoint and warn the teams by email.","Publish a new version (/v2) next to the old one, get consumers to migrate, then deprecate and remove /v1.","Add a ?format=new parameter to the existing endpoint.","Create a new microservice for the new contract."]}},
+{id:"K6", s:"K", type:"text", pts:2,
+ q:{fr:"Qu'est-ce qu'un DTO ? À quoi sert-il, et pourquoi ne pas renvoyer directement l'entité JPA dans une API REST ?",
+    en:"What is a DTO? What is it for, and why not return the JPA entity directly from a REST API?"}},
+
+// ---------- L. Tests et qualité ----------
+{id:"L1", s:"L", type:"order", pts:2,
+ q:{fr:"Remets dans l'ordre les étapes d'un cycle TDD. Glisse les étapes ou utilise les flèches.",
+    en:"Put the steps of a TDD cycle in order. Drag the steps or use the arrows."},
+ items:{fr:["Refactorer le code sans changer son comportement","Écrire le code minimal qui fait passer le test","Écrire un test qui décrit le comportement attendu","Relancer tous les tests : ils restent verts","Lancer le test et vérifier qu'il échoue pour la bonne raison","Lancer les tests : le nouveau test passe"],
+        en:["Refactor the code without changing its behaviour","Write the minimal code that makes the test pass","Write a test that describes the expected behaviour","Run all the tests again: they stay green","Run the test and check it fails for the right reason","Run the tests: the new test passes"]}},
+{id:"L2", s:"L", type:"text", pts:3,
+ q:{fr:"Vous devez refactorer du code legacy très peu testé (code « spaghetti », métier et technique mélangés). Comment vous y prenez-vous, étape par étape, et comment vous assurez-vous de ne rien casser, notamment quand vous déplacez du code d'un module à un autre ?",
+    en:"You must refactor legacy code with very few tests (\"spaghetti\" code, business and technical concerns mixed). How do you go about it, step by step, and how do you make sure you break nothing, especially when you move code from one module to another?"}},
+{id:"L3", s:"L", type:"text", pts:3,
+ q:{fr:"Vous faites la code review d'un collègue. Que regardez-vous, par ordre de priorité ? Et pour vous, qu'est-ce qu'un code lisible ?",
+    en:"You are reviewing a colleague's code. What do you look at, in order of priority? And what makes code readable, in your view?"}},
+{id:"L4", s:"L", type:"code", pts:3,
+ q:{fr:"Écris un test JUnit 5 paramétré pour la méthode <code>isValid(String)</code> de la question I2 (parenthèses bien formées). Couvre au moins les cas valides, invalides et les cas limites.",
+    en:"Write a parameterised JUnit 5 test for the <code>isValid(String)</code> method from question I2 (well-formed brackets). Cover at least valid, invalid and edge cases."},
+ starter:`class BracketsTest {
+
+    // TODO : test paramétré
+}`},
+
+// ---------- M. Angular ----------
+{id:"M1", s:"M", type:"qcm", pts:1,
+ q:{fr:"Qu'est-ce qu'un <em>signal</em> en Angular ?", en:"What is a <em>signal</em> in Angular?"},
+ options:{fr:["Un flux asynchrone de valeurs dans le temps, auquel on doit s'abonner, comme un Observable.","Une valeur réactive synchrone, qui a toujours une valeur courante et prévient automatiquement ceux qui la lisent quand elle change.","Un événement DOM émis par un composant enfant.","Un mécanisme de communication entre onglets du navigateur."],
+          en:["An asynchronous stream of values over time that you must subscribe to, like an Observable.","A synchronous reactive value that always has a current value and automatically notifies whoever reads it when it changes.","A DOM event emitted by a child component.","A mechanism to communicate between browser tabs."]}},
+{id:"M2", s:"M", type:"qcm", pts:1,
+ q:{fr:"Quel est l'intérêt principal des composants <em>standalone</em> ?", en:"What is the main benefit of <em>standalone</em> components?"},
+ options:{fr:["Ils s'exécutent dans un Web Worker.","Ils déclarent eux-mêmes leurs dépendances (imports) sans NgModule : code plus simple et chargement à la demande plus fin.","Ils n'ont pas de template.","Ils sont obligatoirement en OnPush."],
+          en:["They run in a Web Worker.","They declare their own dependencies (imports) without an NgModule: simpler code and finer lazy loading.","They have no template.","They are always OnPush."]}},
+{id:"M3", s:"M", type:"qcm", pts:1,
+ q:{fr:"Avec le nouveau <em>control flow</em> (Angular 17+), quel élément est obligatoire dans ce bloc ?", en:"With the new <em>control flow</em> (Angular 17+), which element is mandatory in this block?"},
+ code:`@for (item of items; ???) {
+  <li>{{ item.name }}</li>
+} @empty {
+  <li>Aucun élément</li>
+}`,
+ options:{fr:["index as i","track item.id (ou une autre expression d'identité)","let first = $first","async"],
+          en:["index as i","track item.id (or another identity expression)","let first = $first","async"]}},
+{id:"M4", s:"M", type:"qcm", pts:1,
+ q:{fr:"Un composant est en <code>ChangeDetectionStrategy.OnPush</code>. Dans quel cas n'est-il PAS revérifié ?", en:"A component uses <code>ChangeDetectionStrategy.OnPush</code>. In which case is it NOT re-checked?"},
+ options:{fr:["Une de ses entrées (@Input) reçoit une nouvelle référence.","Un événement est déclenché dans son template.","Un signal lu dans son template change.","Le parent modifie une propriété à l'intérieur du même objet passé en entrée (mutation, même référence)."],
+          en:["One of its inputs (@Input) receives a new reference.","An event fires in its template.","A signal read in its template changes.","The parent changes a property inside the same object passed as input (mutation, same reference)."]}},
+{id:"M5", s:"M", type:"qcm", pts:1,
+ q:{fr:"Un composant injecte <code>CartService</code>. Comment Angular choisit-il l'instance ?", en:"A component injects <code>CartService</code>. How does Angular pick the instance?"},
+ options:{fr:["Il crée toujours une nouvelle instance par composant.","Il remonte l'arbre des injecteurs : le composant, ses parents, puis l'injecteur racine (providedIn: 'root') ; le premier fournisseur trouvé gagne.","Il prend la dernière instance créée dans l'application.","Il cherche d'abord dans l'injecteur racine, puis dans le composant."],
+          en:["It always creates a new instance per component.","It walks up the injector tree: the component, its parents, then the root injector (providedIn: 'root'); the first provider found wins.","It takes the last instance created in the application.","It looks in the root injector first, then in the component."]}},
+{id:"M6", s:"M", type:"qcm", pts:1, anim:"marbles",
+ q:{fr:"Clique plusieurs fois sur « Clic » dans l'animation, vite puis lentement. Chaque clic lance un appel HTTP de 2 secondes. Les opérateurs X et Y sont switchMap et exhaustMap, dans un ordre inconnu. Lequel est lequel, et lequel faut-il pour un bouton « Payer » ?",
+    en:"Click \"Click\" several times in the animation, quickly then slowly. Each click starts a 2-second HTTP call. Operators X and Y are switchMap and exhaustMap, in an unknown order. Which is which, and which one should a \"Pay\" button use?"},
+ options:{fr:["X = switchMap, Y = exhaustMap ; pour « Payer », Y (exhaustMap) : les clics pendant l'appel sont ignorés.","X = exhaustMap, Y = switchMap ; pour « Payer », X (exhaustMap).","X = switchMap, Y = exhaustMap ; pour « Payer », X (switchMap) : on garde le dernier clic.","Les deux se comportent comme mergeMap."],
+          en:["X = switchMap, Y = exhaustMap; for \"Pay\", Y (exhaustMap): clicks during the call are ignored.","X = exhaustMap, Y = switchMap; for \"Pay\", X (exhaustMap).","X = switchMap, Y = exhaustMap; for \"Pay\", X (switchMap): the last click wins.","Both behave like mergeMap."]}},
+
+// ---------- N. IA ----------
+{id:"N1", s:"N", type:"text", pts:2,
+ q:{fr:"Comment utilisez-vous l'IA dans votre travail de développeur (chat, agent, autocomplétion) ? Donnez un exemple concret, ses limites, et comment vous vérifiez ce qu'elle produit.",
+    en:"How do you use AI in your work as a developer (chat, agent, autocompletion)? Give a concrete example, its limits, and how you check what it produces."}},
+{id:"N2", s:"N", type:"multi", pts:2,
+ q:{fr:"Un assistant IA a généré ce code pour une recherche de clients. Coche les problèmes réels.", en:"An AI assistant generated this code for a customer search. Tick the real problems."},
+ code:`@Transactional
+private List<Customer> search(String name) {
+    String sql = "SELECT * FROM customer WHERE name = '" + name + "'";
+    return jdbcTemplate.query(sql, new CustomerRowMapper());
+}`,
+ options:{fr:["Injection SQL : le paramètre est concaténé dans la requête.","@Transactional sur une méthode private est ignoré.","jdbcTemplate.query n'existe pas.","SELECT * ramène toutes les colonnes, même inutiles.","Un RowMapper ne peut pas être instancié avec new."],
+          en:["SQL injection: the parameter is concatenated into the query.","@Transactional on a private method is ignored.","jdbcTemplate.query does not exist.","SELECT * fetches every column, even unused ones.","A RowMapper cannot be instantiated with new."]}},
+{id:"N3", s:"N", type:"multi", pts:2,
+ q:{fr:"Chez un client bancaire, que pouvez-vous coller dans un outil d'IA public (non validé par le client) ?", en:"At a banking client, what can you paste into a public AI tool (not approved by the client)?"},
+ options:{fr:["Une stack trace contenant des noms de clients et des montants.","Le code source d'un service du client.","Une question générale, sans code ni donnée du client (« différence entre switchMap et exhaustMap »).","Le fichier application.yml avec les mots de passe de recette.","Le schéma de la base du client, après avoir renommé les tables."],
+          en:["A stack trace containing customer names and amounts.","The source code of one of the client's services.","A general question, with no client code or data (\"difference between switchMap and exhaustMap\").","The application.yml file with the test environment passwords.","The client's database schema, after renaming the tables."]}}
 ];
 
 const MODE = "candidate";
 const ENDPOINT = "https://formspree.io/f/xwlbvpbz";
-const DURATION = 120 * 60 * 1000;
+const DURATION = 150 * 60 * 1000;
 const MONACO = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min";
+const JAVA_PARSER = "https://cdn.jsdelivr.net/npm/java-parser@3.0.1/+esm";
 </script>
 <script>
 {
 const T = {
- fr:{title:"Évaluation technique", h1:"Évaluation technique Java", lead:"Deux heures pour montrer comment tu raisonnes : Java moderne, JVM, concurrence, Spring, persistance, lecture de stack traces et algorithmique.",
+ fr:{title:"Évaluation technique", h1:"Évaluation technique Java", lead:"Deux heures trente pour montrer comment tu raisonnes : Java moderne et ses pièges, JVM, concurrence, Spring, persistance, stack traces, architecture, tests, Angular, IA et algorithmique.",
   chooseLang:"Langue de l'évaluation", before:"Avant de commencer",
-  rules:["Durée : <b>2 heures</b>. Le chronomètre démarre quand tu cliques sur « Commencer » et continue même si tu fermes la page.","Tes réponses sont sauvegardées automatiquement dans ce navigateur : reste sur le même ordinateur et le même navigateur.","Tu peux <b>marquer une question</b> pour y revenir plus tard ; la liste est accessible en haut de la page.","Pour le code, un éditeur Java avec autocomplétion est disponible (Ctrl+Espace). Pas besoin que ça compile au caractère près : c'est le raisonnement qui compte.","À la fin du temps, tes réponses sont envoyées automatiquement. Tu peux aussi arrêter l'entretien à tout moment.","Les changements d'onglet et les collages de texte sont enregistrés."],
+  rules:["Durée : <b>2 h 30</b>. Le chronomètre démarre quand tu cliques sur « Commencer » et continue même si tu fermes la page.","Tes réponses sont sauvegardées automatiquement dans ce navigateur : reste sur le même ordinateur et le même navigateur.","Tu peux <b>marquer une question</b> pour y revenir plus tard ; la liste est accessible en haut de la page.","Pour le code, un éditeur Java avec autocomplétion (Ctrl+Espace) signale les erreurs de syntaxe en direct (soulignées en rouge). C'est le raisonnement qui compte le plus.","Pour les QCM, la question précise entre parenthèses s'il y a une seule ou plusieurs bonnes réponses. Certaines questions sont interactives : glisser-déposer, remise en ordre ou animation à lancer.","À la fin du temps, tes réponses sont envoyées automatiquement. Tu peux aussi arrêter l'entretien à tout moment.","Les changements d'onglet et les collages de texte sont enregistrés."],
   first:"Prénom", last:"Nom", mail:"Email", start:"Commencer l'évaluation", needId:"Renseigne ton prénom, ton nom et un email valide.",
   marked:"Marquées", markedT:"Questions marquées", noMarked:"Aucune question marquée pour l'instant. Utilise « Marquer » sur une question pour la retrouver ici.", close:"Fermer",
   mark:"Marquer", unmark:"Marquée", stop:"Arrêter l'entretien",
@@ -593,12 +972,14 @@ const T = {
   sending:"Envoi en cours…", timeUp:"Temps écoulé : envoi automatique de tes réponses…", retry:"L'envoi a échoué. Nouvelle tentative…", failed:"L'envoi n'a pas abouti. Tes réponses sont sauvegardées : vérifie ta connexion puis réessaie.",
   doneT:"Merci, ton évaluation est envoyée.", doneP:"Tu peux fermer cette page. SIJO reviendra vers toi rapidement.",
   minutes:"min conseillées", pts:"pts", pt:"pt", answered:"réponses", multi:"Plusieurs réponses possibles.",
-  types:{qcm:"QCM",multi:"QCM · plusieurs réponses",text:"Réponse libre",code:"Code Java",stack:"Stack trace"},
+  types:{qcm:"QCM",multi:"QCM · plusieurs réponses",text:"Réponse libre",code:"Code Java",stack:"Stack trace",classify:"Interactif · classement",order:"Interactif · ordre"},
+  kindOne:"(choix unique : une seule bonne réponse)", kindMulti:"(choix multiples : plusieurs bonnes réponses possibles)", pool:"Étiquettes à placer", poolEmpty:"Toutes les étiquettes sont placées.", up:"Monter", down:"Descendre",
+  synOk:"Aucune erreur de syntaxe détectée.", synKo:"Erreur de syntaxe", synWait:"Vérification de la syntaxe…", synNA:"Vérification de la syntaxe indisponible (connexion).", expected:"attendu", found:"trouvé", near:"syntaxe inattendue près de",
   phText:"Ta réponse.", phStack:"Ton analyse : cause racine, ligne à ouvrir, correction.", yourCode:"Ta réponse (code et explications en commentaire)",
-  edHint:"Éditeur Java : Ctrl+Espace pour l'autocomplétion. Explique tes choix en commentaire.", over:"Terminé", stopped:"Arrêté"},
- en:{title:"Technical assessment", h1:"Java technical assessment", lead:"Two hours to show how you think: modern Java, the JVM, concurrency, Spring, persistence, reading stack traces and algorithms.",
+  edHint:"Éditeur Java : Ctrl+Espace pour l'autocomplétion, erreurs de syntaxe soulignées en rouge (survole-les pour le détail). Explique tes choix en commentaire.", over:"Terminé", stopped:"Arrêté"},
+ en:{title:"Technical assessment", h1:"Java technical assessment", lead:"Two and a half hours to show how you think: modern Java and its traps, the JVM, concurrency, Spring, persistence, stack traces, architecture, testing, Angular, AI and algorithms.",
   chooseLang:"Assessment language", before:"Before you start",
-  rules:["Duration: <b>2 hours</b>. The timer starts when you click \"Start\" and keeps running even if you close the page.","Your answers are saved automatically in this browser: stay on the same computer and the same browser.","You can <b>flag a question</b> to come back to it later; the list is available at the top of the page.","For code, a Java editor with autocompletion is available (Ctrl+Space). It does not have to compile perfectly: your reasoning is what counts.","When time is up, your answers are sent automatically. You can also stop the interview at any time.","Tab switches and pasted text are recorded."],
+  rules:["Duration: <b>2 h 30</b>. The timer starts when you click \"Start\" and keeps running even if you close the page.","Your answers are saved automatically in this browser: stay on the same computer and the same browser.","You can <b>flag a question</b> to come back to it later; the list is available at the top of the page.","For code, a Java editor with autocompletion (Ctrl+Space) flags syntax errors as you type (red underline). Your reasoning is what counts most.","For multiple-choice questions, the question says in brackets whether there is one or several right answers. Some questions are interactive: drag and drop, reordering or an animation to run.","When time is up, your answers are sent automatically. You can also stop the interview at any time.","Tab switches and pasted text are recorded."],
   first:"First name", last:"Last name", mail:"Email", start:"Start the assessment", needId:"Please enter your first name, last name and a valid email.",
   marked:"Flagged", markedT:"Flagged questions", noMarked:"No flagged questions yet. Use \"Flag\" on a question to find it here.", close:"Close",
   mark:"Flag", unmark:"Flagged", stop:"Stop the interview",
@@ -610,9 +991,11 @@ const T = {
   sending:"Sending…", timeUp:"Time is up: sending your answers automatically…", retry:"Sending failed. Retrying…", failed:"Sending did not go through. Your answers are saved: check your connection and try again.",
   doneT:"Thank you, your assessment has been sent.", doneP:"You can close this page. SIJO will get back to you shortly.",
   minutes:"min suggested", pts:"pts", pt:"pt", answered:"answered", multi:"Several answers possible.",
-  types:{qcm:"Multiple choice",multi:"Multiple choice · several answers",text:"Free answer",code:"Java code",stack:"Stack trace"},
+  types:{qcm:"Multiple choice",multi:"Multiple choice · several answers",text:"Free answer",code:"Java code",stack:"Stack trace",classify:"Interactive · sorting",order:"Interactive · ordering"},
+  kindOne:"(single choice: only one right answer)", kindMulti:"(multiple choice: several right answers possible)", pool:"Labels to place", poolEmpty:"All labels are placed.", up:"Move up", down:"Move down",
+  synOk:"No syntax error detected.", synKo:"Syntax error", synWait:"Checking syntax…", synNA:"Syntax check unavailable (connection).", expected:"expected", found:"found", near:"unexpected syntax near",
   phText:"Your answer.", phStack:"Your analysis: root cause, line to open, fix.", yourCode:"Your answer (code, with explanations in comments)",
-  edHint:"Java editor: Ctrl+Space for autocompletion. Explain your choices in comments.", over:"Finished", stopped:"Stopped"}
+  edHint:"Java editor: Ctrl+Space for autocompletion, syntax errors underlined in red (hover for details). Explain your choices in comments.", over:"Finished", stopped:"Stopped"}
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -652,7 +1035,7 @@ function staticTexts(){
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("h1").textContent = isRef ? (lang === "fr" ? "Évaluation technique Java · référence" : "Java technical assessment · reference") : t("h1");
-  $("lead").textContent = isRef ? `${QUESTIONS.length} questions · ${totalPts} points · 2 h` : t("lead");
+  $("lead").textContent = isRef ? `${QUESTIONS.length} questions · ${totalPts} points (note ramenée sur 100) · 2 h 30` : t("lead");
   $("rules").innerHTML = t("rules").map(r => `<li><span>${r}</span></li>`).join("");
   $("submitInfo").textContent = isRef ? (lang === "fr" ? "Dans la version de référence, l'envoi est désactivé." : "Sending is disabled in the reference version.") : t("finishP");
   document.title = isRef ? document.title : `SIJO – ${t("title")}`;
@@ -662,21 +1045,26 @@ function renderQuestion(q){
   const a = A[q.id] || {}, val = answers[q.id];
   const on = marks.includes(q.id);
   let body = "";
+  if (q.anim) body += animHtml(q.anim);
   if (q.code) body += `<pre class="src${q.type === "stack" ? " stack" : ""}">${esc(q.code)}</pre>`;
   if (q.type === "qcm" || q.type === "multi") {
     const tp = q.type === "qcm" ? "radio" : "checkbox", sel = Array.isArray(val) ? val : [];
     body += `<div class="opts" role="${q.type === "qcm" ? "radiogroup" : "group"}" aria-label="${q.id}">` + tr(q.options).map((o, i) =>
       `<label class="opt${(a.correct || []).includes(i) ? " good" : ""}"><input type="${tp}" name="${q.id}" value="${i}" data-q="${q.id}"${sel.includes(i) ? " checked" : ""}><span><span class="k">${L(i)}.</span> ${esc(o)}</span></label>`).join("") + `</div>`;
     if (q.type === "multi") body += `<p class="hint">${t("multi")}</p>`;
+  } else if (q.type === "classify") {
+    body += classifyHtml(q);
+  } else if (q.type === "order") {
+    body += orderHtml(q);
   } else if (q.type === "code") {
     const v = typeof val === "string" ? val : starterOf(q);
-    body += `<p class="lbl">${t("yourCode")}</p><div class="ed" id="ed-${q.id}" data-q="${q.id}"></div><textarea class="codein hidden" id="in-${q.id}" data-q="${q.id}" spellcheck="false" aria-label="${q.id}">${esc(v)}</textarea><p class="edhint">${t("edHint")}</p>`;
+    body += `<p class="lbl">${t("yourCode")}</p><div class="ed" id="ed-${q.id}" data-q="${q.id}"></div><textarea class="codein hidden" id="in-${q.id}" data-q="${q.id}" spellcheck="false" aria-label="${q.id}">${esc(v)}</textarea><p class="edstat" id="st-${q.id}" role="status"></p><p class="edhint">${t("edHint")}</p>`;
   } else {
     body += `<textarea id="in-${q.id}" data-q="${q.id}" placeholder="${q.type === "stack" ? t("phStack") : t("phText")}" aria-label="${q.id}">${esc(typeof val === "string" ? val : "")}</textarea>`;
   }
   if (isRef && a.expect) body += `<div class="exp"><b>${lang === "fr" ? "Réponse attendue" : "Expected answer"}</b>${esc(a.expect)}</div>`;
   if (isRef && a.level) body += `<div class="exp lvl"><b>${lang === "fr" ? "Niveau senior / tech lead" : "Senior / tech lead level"}</b>${esc(a.level)}</div>`;
-  return `<article class="card q${on ? " marked" : ""}" id="q-${q.id}"><div class="qh"><span class="qid">${q.id}</span><span class="type">${t("types")[q.type]}</span><span class="pts">${q.pts} ${q.pts > 1 ? t("pts") : t("pt")}</span><button class="mk" data-mark="${q.id}" aria-pressed="${on}">${MK}<span class="tx">${on ? t("unmark") : t("mark")}</span></button></div><div class="qt">${tr(q.q)}</div>${body}</article>`;
+  return `<article class="card q${on ? " marked" : ""}" id="q-${q.id}"><div class="qh"><span class="qid">${q.id}</span><span class="type">${t("types")[q.type]}</span><span class="pts">${q.pts} ${q.pts > 1 ? t("pts") : t("pt")}</span><button class="mk" data-mark="${q.id}" aria-pressed="${on}">${MK}<span class="tx">${on ? t("unmark") : t("mark")}</span></button></div><div class="qt">${tr(q.q)}${q.type === "qcm" ? ` <span class="qkind">${t("kindOne")}</span>` : q.type === "multi" ? ` <span class="qkind">${t("kindMulti")}</span>` : ""}</div>${body}</article>`;
 }
 function renderExam(){
   disposeEditors();
@@ -686,10 +1074,125 @@ function renderExam(){
     return `<section id="sec-${s.id}"><div class="sec-h"><h2>${s.id}. ${esc(tr(s.title))}</h2><span class="meta">${s.minutes} ${t("minutes")} · ${pts} ${t("pts")}</span></div>${qs.map(renderQuestion).join("")}</section>`;
   }).join("");
   initEditors();
+  initAnims();
   updateProgress();
+}
+
+// ---------- questions interactives ----------
+const chipHtml = (q, i) => `<button type="button" class="chipi" draggable="true" data-cq="${q.id}" data-item="${i}">${esc(tr(q.items)[i])}</button>`;
+function classifyHtml(q){
+  const v = answers[q.id] && typeof answers[q.id] === "object" && !Array.isArray(answers[q.id]) ? answers[q.id] : {};
+  const items = tr(q.items), zones = tr(q.zones);
+  const pool = items.map((_, i) => i).filter(i => v[i] == null);
+  return `<div class="cls" data-cls="${q.id}"><p class="lbl">${t("pool")}</p><div class="pool" data-cq="${q.id}" data-zone="-1" data-empty="${esc(t("poolEmpty"))}">${pool.map(i => chipHtml(q, i)).join("")}</div>
+  <div class="zones">${zones.map((z, zi) => `<div class="zone" data-cq="${q.id}" data-zone="${zi}"><h4>${esc(z)}</h4><div class="chips">${items.map((_, i) => i).filter(i => v[i] === zi).map(i => chipHtml(q, i)).join("")}</div></div>`).join("")}</div></div>`;
+}
+function orderOf(q){ const v = answers[q.id]; return Array.isArray(v) && v.length === tr(q.items).length ? v : tr(q.items).map((_, i) => i); }
+function orderHtml(q){
+  const items = tr(q.items);
+  return `<ol class="olist" data-ord="${q.id}">${orderOf(q).map((i, pos) => `<li draggable="true" data-oq="${q.id}" data-pos="${pos}"><span>${esc(items[i])}</span><span class="mv"><button type="button" data-omv="-1" aria-label="${t("up")}">▲</button><button type="button" data-omv="1" aria-label="${t("down")}">▼</button></span></li>`).join("")}</ol>`;
+}
+function rerender(q){
+  const el = q.type === "classify" ? document.querySelector(`[data-cls="${q.id}"]`) : document.querySelector(`[data-ord="${q.id}"]`);
+  if (el) el.outerHTML = q.type === "classify" ? classifyHtml(q) : orderHtml(q);
+}
+const qById = id => QUESTIONS.find(q => q.id === id);
+let picked = null;   // étiquette sélectionnée au clic : {q, i}
+function placeItem(qid, i, zone){
+  if (state === "sent" || state === "stopped") return;
+  const q = qById(qid), v = Object.assign({}, typeof answers[qid] === "object" && !Array.isArray(answers[qid]) ? answers[qid] : {});
+  if (zone < 0) delete v[i]; else v[i] = zone;
+  onAnswer(qid, v); store.set("answers", answers); picked = null; rerender(q);
+}
+function moveOrder(qid, from, to){
+  if (state === "sent" || state === "stopped") return;
+  const q = qById(qid), o = orderOf(q).slice();
+  if (to < 0 || to >= o.length || from === to) return;
+  const [x] = o.splice(from, 1); o.splice(to, 0, x);
+  onAnswer(qid, o); store.set("answers", answers); rerender(q);
+  const li = document.querySelector(`[data-ord="${qid}"] li[data-pos="${to}"]`); if (li) li.focus();
+}
+
+// ---------- animations ----------
+const AT = {
+ fr:{play:"▶ Lancer le scénario", reset:"Réinitialiser", click:"Clic", clicks:"Clics", saga:["A reçoit une commande.","A appelle B (stock) : B enregistre la réservation.","A appelle C (paiement) : C échoue (500 / timeout).","D n'est jamais appelé. La réservation de B existe toujours…"], okB:"✔ réservation enregistrée", koC:"✘ échec : 500 / timeout", offD:"non appelé", mhelp:"Chaque clic lance un appel HTTP de 2 s. Clique vite plusieurs fois, puis lentement.", mend:"Fenêtre de 12 s terminée : réinitialise pour recommencer.", ign:"ignoré"},
+ en:{play:"▶ Run the scenario", reset:"Reset", click:"Click", clicks:"Clicks", saga:["A receives an order.","A calls B (stock): B saves the reservation.","A calls C (payment): C fails (500 / timeout).","D is never called. B's reservation still exists…"], okB:"✔ reservation saved", koC:"✘ failed: 500 / timeout", offD:"not called", mhelp:"Each click starts a 2 s HTTP call. Click quickly several times, then slowly.", mend:"The 12 s window is over: reset to start again.", ign:"ignored"}
+};
+function animHtml(kind){
+  const a = AT[lang];
+  if (kind === "saga") return `<div class="anim" data-anim="saga"><div class="ctl"><button type="button" data-play>${a.play}</button></div>
+  <svg viewBox="0 0 640 210" role="img" aria-label="A → B, C, D">
+   <path class="flow" data-f="b" d="M140 105 C 210 105, 220 35, 300 35"/><path class="flow" data-f="c" d="M140 105 L 300 105"/><path class="flow" data-f="d" d="M140 105 C 210 105, 220 175, 300 175"/>
+   <g class="svc" data-s="a"><rect x="20" y="80" width="120" height="50" rx="10"/><text x="80" y="110">A · ${lang === "fr" ? "commandes" : "orders"}</text></g>
+   <g class="svc" data-s="b"><rect x="300" y="10" width="120" height="50" rx="10"/><text x="360" y="40">B · stock</text></g>
+   <g class="svc" data-s="c"><rect x="300" y="80" width="120" height="50" rx="10"/><text x="360" y="110">C · ${lang === "fr" ? "paiement" : "payment"}</text></g>
+   <g class="svc" data-s="d"><rect x="300" y="150" width="120" height="50" rx="10"/><text x="360" y="180">D · ${lang === "fr" ? "facture" : "invoice"}</text></g>
+   <text class="lbl2" data-l="b" x="432" y="40">${a.okB}</text><text class="lbl2" data-l="c" x="432" y="110">${a.koC}</text><text class="lbl2" data-l="d" x="432" y="180">${a.offD}</text>
+  </svg><p class="cap" aria-live="polite"></p></div>`;
+  return `<div class="anim" data-anim="marbles"><div class="ctl"><button type="button" data-click>${a.click}</button><button type="button" class="sec" data-reset>${a.reset}</button></div>
+  <div class="mrow"><b>${a.clicks}</b><div class="mtrack" data-tr="in"></div></div>
+  <div class="mrow"><b>${lang === "fr" ? "Opérateur X" : "Operator X"}</b><div class="mtrack" data-tr="x"></div></div>
+  <div class="mrow"><b>${lang === "fr" ? "Opérateur Y" : "Operator Y"}</b><div class="mtrack" data-tr="y"></div></div>
+  <p class="cap" aria-live="polite">${a.mhelp}</p></div>`;
+}
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function initAnims(){
+  document.querySelectorAll('[data-anim="saga"]').forEach(box => {
+    box.querySelector("[data-play]").addEventListener("click", () => {
+      const a = AT[lang], cap = box.querySelector(".cap"), sel = x => box.querySelector(x);
+      box.querySelectorAll(".svc").forEach(g => g.setAttribute("class", "svc"));
+      box.querySelectorAll(".flow").forEach(f => f.setAttribute("class", "flow"));
+      box.querySelectorAll(".lbl2").forEach(f => f.setAttribute("class", "lbl2"));
+      const steps = [
+        [0, () => { cap.textContent = a.saga[0]; sel('[data-s="a"]').setAttribute("class", "svc ok"); }],
+        [900, () => { cap.textContent = a.saga[1]; sel('[data-f="b"]').setAttribute("class", "flow on"); }],
+        [2000, () => { sel('[data-s="b"]').setAttribute("class", "svc ok"); sel('[data-f="b"]').setAttribute("class", "flow on ok"); sel('[data-l="b"]').setAttribute("class", "lbl2 on"); }],
+        [2800, () => { cap.textContent = a.saga[2]; sel('[data-f="c"]').setAttribute("class", "flow on"); }],
+        [3900, () => { sel('[data-s="c"]').setAttribute("class", "svc ko"); sel('[data-f="c"]').setAttribute("class", "flow on ko"); sel('[data-l="c"]').setAttribute("class", "lbl2 on"); }],
+        [4800, () => { cap.textContent = a.saga[3]; sel('[data-s="d"]').setAttribute("class", "svc off"); sel('[data-l="d"]').setAttribute("class", "lbl2 on"); }]
+      ];
+      if (reduceMotion()) { steps.forEach(([, f]) => f()); cap.textContent = a.saga.join(" "); return; }
+      steps.forEach(([ms, f]) => setTimeout(f, ms));
+    });
+  });
+  document.querySelectorAll('[data-anim="marbles"]').forEach(box => {
+    const WIN = 12000, CALL = 2000, tr = k => box.querySelector(`[data-tr="${k}"]`);
+    let t0 = null, n = 0, x = null, y = null, raf = null, bars = [];
+    const pct = ms => Math.min(100, 100 * ms / WIN) + "%";
+    const add = (k, html, left) => { const e = document.createElement("span"); e.innerHTML = html; const el = e.firstChild; el.style.left = pct(left); tr(k).appendChild(el); return el; };
+    const loop = () => {
+      const now = Date.now() - t0; let live = false;
+      for (const b of bars) {
+        if (b.state === "run") {
+          if (now >= b.start + CALL) { b.state = "done"; b.el.classList.add("done"); add(b.k, `<span class="mb">${b.n}</span>`, b.start + CALL); if (b.k === "x" && x === b) x = null; if (b.k === "y" && y === b) y = null; }
+          else live = true;
+          b.el.style.width = pct(Math.min(now, b.start + CALL) - b.start);
+        }
+      }
+      raf = live ? requestAnimationFrame(loop) : null;
+    };
+    const start = (k, now) => { const el = add(k, `<span class="bar"></span>`, now); const b = {k, n, start: now, state: "run", el}; bars.push(b); return b; };
+    box.querySelector("[data-click]").addEventListener("click", () => {
+      if (t0 === null) t0 = Date.now();
+      const now = Date.now() - t0;
+      if (now > WIN - CALL) { box.querySelector(".cap").textContent = AT[lang].mend; return; }
+      n++; add("in", `<span class="mb">${n}</span>`, now);
+      if (x && x.state === "run") { x.state = "cut"; x.el.classList.add("cut"); x.el.style.width = pct(now - x.start); }
+      x = start("x", now);
+      if (y && y.state === "run") add("y", `<span class="ign" title="${AT[lang].ign}">×</span>`, now);
+      else y = start("y", now);
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    box.querySelector("[data-reset]").addEventListener("click", () => {
+      t0 = null; n = 0; x = y = null; bars = []; if (raf) cancelAnimationFrame(raf); raf = null;
+      ["in", "x", "y"].forEach(k => tr(k).innerHTML = ""); box.querySelector(".cap").textContent = AT[lang].mhelp;
+    });
+  });
 }
 function answered(q){
   const v = answers[q.id];
+  if (q.type === "classify") return !!v && typeof v === "object" && Object.keys(v).length === tr(q.items).length;
+  if (q.type === "order") return Array.isArray(v) && v.length > 0;
   if (Array.isArray(v)) return v.length > 0;
   if (typeof v !== "string" || !v.trim()) return false;
   return q.type !== "code" || v.trim() !== starterOf(q).trim();
@@ -788,7 +1291,8 @@ function initEditors(){
       if (!document.body.contains(box)) continue;
       const id = box.dataset.q, ta = $("in-" + id);
       const ed = m.editor.create(box, {value: ta.value, language:"java", theme:"vs-dark", automaticLayout:true, minimap:{enabled:false}, fontFamily:"JetBrains Mono, monospace", fontSize:14, scrollBeyondLastLine:false, tabSize:4, wordBasedSuggestions:"currentDocument", quickSuggestions:{other:true, comments:false, strings:false}, readOnly: state === "sent" || state === "stopped"});
-      ed.onDidChangeModelContent(() => { ta.value = ed.getValue(); onAnswer(id, ta.value); });
+      ed.onDidChangeModelContent(() => { ta.value = ed.getValue(); onAnswer(id, ta.value); scheduleCheck(id, ed); });
+      scheduleCheck(id, ed, 50);
       ed.onDidPaste(e => { if (!isRef) { const n = ed.getModel().getValueInRange(e.range).length; pastes[id] = (pastes[id] || 0) + n; store.set("pastes", pastes); } });
       editors[id] = ed;
     }
@@ -796,6 +1300,46 @@ function initEditors(){
     // éditeur indisponible : on garde une zone de texte monospace
     for (const box of boxes) { box.classList.add("hidden"); const ta = $("in-" + box.dataset.q); if (ta) ta.classList.remove("hidden"); }
   });
+}
+// ---------- vérification de la syntaxe Java (java-parser, dans le navigateur) ----------
+let parserReady = null;
+const loadParser = () => parserReady || (parserReady = import(JAVA_PARSER));
+const checkT = {};
+function scheduleCheck(id, ed, delay = 600){
+  clearTimeout(checkT[id]);
+  checkT[id] = setTimeout(() => checkSyntax(id, ed), delay);
+}
+function parseErr(msg){
+  const m = /line: (\d+), column: (\d+)!\n([^\n]*)/.exec(msg || "");
+  if (!m) return null;
+  let txt = m[3].replace(/!$/, "");
+  const e1 = /Expecting --> '(.+?)' <-- but found --> '(.*?)' <--/.exec(txt);
+  const e2 = /but found: '(.*?)'/.exec(txt);
+  if (e1) txt = `« ${e1[1]} » ${t("expected")}, « ${e1[2] === "" ? "EOF" : e1[2]} » ${t("found")}`;
+  else if (e2) txt = `${t("near")} « ${e2[1] === "" ? "EOF" : e2[1]} »`;
+  else if (/lexing/.test(msg)) txt = `${t("near")} ${txt.slice(0, 80)}`;
+  return {line: +m[1], col: +m[2], txt};
+}
+async function checkSyntax(id, ed){
+  const st = $("st-" + id); if (!st || !ed.getModel()) return;
+  let jp;
+  try { jp = await loadParser(); } catch (e) { st.className = "edstat"; st.textContent = t("synNA"); return; }
+  const code = ed.getValue(), m = window.monaco;
+  const tries = [[code, 0], ["class __W {\n" + code + "\n}", 1], ["class __W { void __m() throws Exception {\n" + code + "\n}}", 1]];
+  let best = null;
+  for (const [src, off] of tries) {
+    try { jp.parse(src); best = null; break; }
+    catch (err) {
+      const p = parseErr(err.message); if (!p) continue;
+      p.line = Math.max(1, Math.min(p.line - off, ed.getModel().getLineCount()));
+      if (!best || p.line > best.line || (p.line === best.line && p.col > best.col)) best = p;
+    }
+  }
+  const model = ed.getModel();
+  if (!best) { m.editor.setModelMarkers(model, "java", []); st.className = "edstat ok"; st.textContent = "✔ " + t("synOk"); return; }
+  const endCol = Math.max(best.col + 1, model.getLineMaxColumn(best.line));
+  m.editor.setModelMarkers(model, "java", [{severity: m.MarkerSeverity.Error, message: best.txt, startLineNumber: best.line, startColumn: best.col, endLineNumber: best.line, endColumn: endCol}]);
+  st.className = "edstat ko"; st.textContent = `✘ ${t("synKo")} — ${lang === "fr" ? "ligne" : "line"} ${best.line}, col. ${best.col} : ${best.txt}`;
 }
 function disposeEditors(){ for (const id in editors) { editors[id].dispose(); delete editors[id]; } }
 
@@ -821,12 +1365,41 @@ function bindExam(){
     const id = e.target.dataset && e.target.dataset.q; if (!id || isRef) return;
     pastes[id] = (pastes[id] || 0) + ((e.clipboardData && e.clipboardData.getData("text")) || "").length; store.set("pastes", pastes);
   });
+  let drag = null;
+  ex.addEventListener("dragstart", e => {
+    const chip = e.target.closest && e.target.closest(".chipi"), li = e.target.closest && e.target.closest("li[data-oq]");
+    if (chip) drag = {kind: "c", q: chip.dataset.cq, i: +chip.dataset.item, el: chip};
+    else if (li) drag = {kind: "o", q: li.dataset.oq, i: +li.dataset.pos, el: li};
+    else return;
+    drag.el.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", drag.q);
+  });
+  ex.addEventListener("dragend", () => { if (drag) drag.el.classList.remove("dragging"); ex.querySelectorAll(".over").forEach(z => z.classList.remove("over")); drag = null; });
+  ex.addEventListener("dragover", e => {
+    if (!drag) return;
+    const z = drag.kind === "c" ? e.target.closest("[data-zone]") : e.target.closest("li[data-oq]");
+    if (!z || (z.dataset.cq || z.dataset.oq) !== drag.q) return;
+    e.preventDefault(); ex.querySelectorAll(".over").forEach(o => o !== z && o.classList.remove("over")); z.classList.add("over");
+  });
+  ex.addEventListener("drop", e => {
+    if (!drag) return;
+    const z = drag.kind === "c" ? e.target.closest("[data-zone]") : e.target.closest("li[data-oq]");
+    if (!z || (z.dataset.cq || z.dataset.oq) !== drag.q) return;
+    e.preventDefault();
+    const d = drag; drag = null;
+    if (d.kind === "c") placeItem(d.q, d.i, +z.dataset.zone); else moveOrder(d.q, d.i, +z.dataset.pos);
+  });
   ex.addEventListener("keydown", e => {
     if (e.key === "Tab" && e.target.classList.contains("codein") && !e.shiftKey) {
       e.preventDefault(); const ta = e.target; ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); onAnswer(ta.dataset.q, ta.value);
     }
   });
   ex.addEventListener("click", e => {
+    const chip = e.target.closest(".chipi");
+    if (chip) { const sel = !chip.classList.contains("sel"); ex.querySelectorAll(".chipi.sel").forEach(c => c.classList.remove("sel")); picked = sel ? {q: chip.dataset.cq, i: +chip.dataset.item} : null; if (sel) chip.classList.add("sel"); return; }
+    const zone = e.target.closest("[data-zone]");
+    if (zone && picked && zone.dataset.cq === picked.q) { placeItem(picked.q, picked.i, +zone.dataset.zone); return; }
+    const mv = e.target.closest("[data-omv]");
+    if (mv) { const li = mv.closest("li"); moveOrder(li.dataset.oq, +li.dataset.pos, +li.dataset.pos + +mv.dataset.omv); return; }
     const b = e.target.closest("[data-mark]"); if (!b) return;
     const id = b.dataset.mark, on = !marks.includes(id);
     marks = on ? [...marks, id] : marks.filter(x => x !== id); store.set("marks", marks);
@@ -863,6 +1436,11 @@ function startTimer(){
 // ---------- envoi ----------
 function answerText(q){
   const v = answers[q.id];
+  if (q.type === "classify") {
+    if (!v || typeof v !== "object" || !Object.keys(v).length) return "(sans réponse)";
+    return q.items.fr.map((it, i) => `${it} → ${v[i] == null ? "(non placé)" : q.zones.fr[v[i]]}`).join(" | ");
+  }
+  if (q.type === "order") return Array.isArray(v) && v.length ? v.map((i, p) => `${p + 1}. ${q.items.fr[i]}`).join(" | ") : "(sans réponse)";
   if (q.type === "qcm" || q.type === "multi") {
     if (!Array.isArray(v) || !v.length) return "(sans réponse)";
     return v.slice().sort().map(i => `${L(i)}. ${q.options.fr[i]}`).join(" | ");
