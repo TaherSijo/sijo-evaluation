@@ -6,18 +6,18 @@
 // anim : animation interactive affichée au-dessus de la question ("saga", "marbles").
 // code : extrait affiché au-dessus de la réponse ; starter : code de départ dans l'éditeur.
 const SECTIONS = [
-  {id:"A", minutes:26, title:{fr:"Java (8 → 25)", en:"Java (8 → 25)"}},
+  {id:"A", minutes:24, title:{fr:"Java (8 → 25)", en:"Java (8 → 25)"}},
   {id:"B", minutes:10, title:{fr:"JVM, mémoire et performance", en:"JVM, memory and performance"}},
   {id:"C", minutes:10, title:{fr:"Concurrence et virtual threads", en:"Concurrency and virtual threads"}},
   {id:"D", minutes:6,  title:{fr:"Design patterns et conception", en:"Design patterns and design"}},
-  {id:"E", minutes:20, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
+  {id:"E", minutes:18, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
   {id:"F", minutes:12, title:{fr:"Persistance : JPA, Hibernate, SQL", en:"Persistence: JPA, Hibernate, SQL"}},
   {id:"G", minutes:10, title:{fr:"Lire une stack trace", en:"Reading a stack trace"}},
   {id:"H", minutes:6,  title:{fr:"HTTP, Kafka, cloud et CI", en:"HTTP, Kafka, cloud and CI"}},
-  {id:"K", minutes:14, title:{fr:"Architecture et microservices", en:"Architecture and microservices"}},
+  {id:"K", minutes:12, title:{fr:"Architecture et microservices", en:"Architecture and microservices"}},
   {id:"L", minutes:10, title:{fr:"Tests, qualité et refactoring", en:"Testing, quality and refactoring"}},
   {id:"M", minutes:6,  title:{fr:"Angular", en:"Angular"}},
-  {id:"N", minutes:20, title:{fr:"IA dans le développement et Claude", en:"AI in software development and Claude"}},
+  {id:"N", minutes:12, title:{fr:"IA dans le développement et Claude", en:"AI in software development and Claude"}},
   {id:"I", minutes:14, title:{fr:"Algorithmique", en:"Algorithms"}}
 ];
 

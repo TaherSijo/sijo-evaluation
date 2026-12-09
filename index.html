@@ -168,7 +168,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div class="t" data-t="title"></div>
     <div class="seg" id="langTop" role="group" aria-label="Langue / Language"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
     <button class="chip hbtn hidden" id="btnMarked" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="tx" data-t="marked"></span> <b id="nMarked">0</b></button>
-    <div class="timer hidden" id="timer">2:45:00</div>
+    <div class="timer hidden" id="timer">2:30:00</div>
     <button class="chip hbtn stop hidden" id="btnStop"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span class="tx" data-t="stop"></span></button>
   </div>
   <div class="pbar"><i id="pfill"></i></div>
@@ -234,18 +234,18 @@ td.n,th.n{text-align:right;white-space:nowrap}
 // anim : animation interactive affichée au-dessus de la question ("saga", "marbles").
 // code : extrait affiché au-dessus de la réponse ; starter : code de départ dans l'éditeur.
 const SECTIONS = [
-  {id:"A", minutes:26, title:{fr:"Java (8 → 25)", en:"Java (8 → 25)"}},
+  {id:"A", minutes:24, title:{fr:"Java (8 → 25)", en:"Java (8 → 25)"}},
   {id:"B", minutes:10, title:{fr:"JVM, mémoire et performance", en:"JVM, memory and performance"}},
   {id:"C", minutes:10, title:{fr:"Concurrence et virtual threads", en:"Concurrency and virtual threads"}},
   {id:"D", minutes:6,  title:{fr:"Design patterns et conception", en:"Design patterns and design"}},
-  {id:"E", minutes:20, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
+  {id:"E", minutes:18, title:{fr:"Spring, Spring Boot et Maven", en:"Spring, Spring Boot and Maven"}},
   {id:"F", minutes:12, title:{fr:"Persistance : JPA, Hibernate, SQL", en:"Persistence: JPA, Hibernate, SQL"}},
   {id:"G", minutes:10, title:{fr:"Lire une stack trace", en:"Reading a stack trace"}},
   {id:"H", minutes:6,  title:{fr:"HTTP, Kafka, cloud et CI", en:"HTTP, Kafka, cloud and CI"}},
-  {id:"K", minutes:14, title:{fr:"Architecture et microservices", en:"Architecture and microservices"}},
+  {id:"K", minutes:12, title:{fr:"Architecture et microservices", en:"Architecture and microservices"}},
   {id:"L", minutes:10, title:{fr:"Tests, qualité et refactoring", en:"Testing, quality and refactoring"}},
   {id:"M", minutes:6,  title:{fr:"Angular", en:"Angular"}},
-  {id:"N", minutes:20, title:{fr:"IA dans le développement et Claude", en:"AI in software development and Claude"}},
+  {id:"N", minutes:12, title:{fr:"IA dans le développement et Claude", en:"AI in software development and Claude"}},
   {id:"I", minutes:14, title:{fr:"Algorithmique", en:"Algorithms"}}
 ];
 
@@ -1019,16 +1019,16 @@ private List<Customer> search(String name) {
 
 const MODE = "candidate";
 const ENDPOINT = "https://formspree.io/f/xwlbvpbz";
-const DURATION = 165 * 60 * 1000;
+const DURATION = 150 * 60 * 1000;
 const MONACO = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min";
 const JAVA_PARSER = "https://cdn.jsdelivr.net/npm/java-parser@3.0.1/+esm";
 </script>
 <script>
 {
 const T = {
- fr:{title:"Évaluation technique", h1:"Évaluation technique Java", lead:"Deux heures quarante-cinq pour montrer comment tu raisonnes : Java moderne et ses pièges, JVM, concurrence, Spring, persistance, stack traces, architecture, tests, Angular, IA (dont Claude) et algorithmique.",
+ fr:{title:"Évaluation technique", h1:"Évaluation technique Java", lead:"Deux heures trente pour montrer comment tu raisonnes : Java moderne et ses pièges, JVM, concurrence, Spring, persistance, stack traces, architecture, tests, Angular, IA (dont Claude) et algorithmique.",
   chooseLang:"Langue de l'évaluation", before:"Avant de commencer",
-  rules:["Durée : <b>2 h 45</b>. Le chronomètre démarre quand tu cliques sur « Commencer » et continue même si tu fermes la page.","Tes réponses sont sauvegardées automatiquement dans ce navigateur : reste sur le même ordinateur et le même navigateur.","Tu peux <b>marquer une question</b> pour y revenir plus tard ; la liste est accessible en haut de la page.","Pour le code, un éditeur Java avec autocomplétion (Ctrl+Espace) signale les erreurs de syntaxe en direct (soulignées en rouge). C'est le raisonnement qui compte le plus.","Pour les QCM, la question précise entre parenthèses s'il y a une seule ou plusieurs bonnes réponses. Certaines questions sont interactives : glisser-déposer, remise en ordre ou animation à lancer.","À la fin du temps, tes réponses sont envoyées automatiquement. Tu peux aussi arrêter l'entretien à tout moment.","Les changements d'onglet et les collages de texte sont enregistrés."],
+  rules:["Durée : <b>2 h 30</b>. Le chronomètre démarre quand tu cliques sur « Commencer » et continue même si tu fermes la page.","Tes réponses sont sauvegardées automatiquement dans ce navigateur : reste sur le même ordinateur et le même navigateur.","Tu peux <b>marquer une question</b> pour y revenir plus tard ; la liste est accessible en haut de la page.","Pour le code, un éditeur Java avec autocomplétion (Ctrl+Espace) signale les erreurs de syntaxe en direct (soulignées en rouge). C'est le raisonnement qui compte le plus.","Pour les QCM, la question précise entre parenthèses s'il y a une seule ou plusieurs bonnes réponses. Certaines questions sont interactives : glisser-déposer, remise en ordre ou animation à lancer.","À la fin du temps, tes réponses sont envoyées automatiquement. Tu peux aussi arrêter l'entretien à tout moment.","Les changements d'onglet et les collages de texte sont enregistrés."],
   first:"Prénom", last:"Nom", mail:"Email", start:"Commencer l'évaluation", needId:"Renseigne ton prénom, ton nom et un email valide.",
   marked:"Marquées", markedT:"Questions marquées", noMarked:"Aucune question marquée pour l'instant. Utilise « Marquer » sur une question pour la retrouver ici.", close:"Fermer",
   mark:"Marquer", unmark:"Marquée", stop:"Arrêter l'entretien",
@@ -1045,9 +1045,9 @@ const T = {
   synOk:"Aucune erreur de syntaxe détectée.", synKo:"Erreur de syntaxe", synWait:"Vérification de la syntaxe…", synNA:"Vérification de la syntaxe indisponible (connexion).", expected:"attendu", found:"trouvé", near:"syntaxe inattendue près de",
   phText:"Ta réponse.", phStack:"Ton analyse : cause racine, ligne à ouvrir, correction.", yourCode:"Ta réponse (code et explications en commentaire)",
   edHint:"Éditeur Java : Ctrl+Espace pour l'autocomplétion, erreurs de syntaxe soulignées en rouge (survole-les pour le détail). Explique tes choix en commentaire.", over:"Terminé", stopped:"Arrêté"},
- en:{title:"Technical assessment", h1:"Java technical assessment", lead:"Two hours and forty-five minutes to show how you think: modern Java and its traps, the JVM, concurrency, Spring, persistence, stack traces, architecture, testing, Angular, AI (including Claude) and algorithms.",
+ en:{title:"Technical assessment", h1:"Java technical assessment", lead:"Two and a half hours to show how you think: modern Java and its traps, the JVM, concurrency, Spring, persistence, stack traces, architecture, testing, Angular, AI (including Claude) and algorithms.",
   chooseLang:"Assessment language", before:"Before you start",
-  rules:["Duration: <b>2 h 45</b>. The timer starts when you click \"Start\" and keeps running even if you close the page.","Your answers are saved automatically in this browser: stay on the same computer and the same browser.","You can <b>flag a question</b> to come back to it later; the list is available at the top of the page.","For code, a Java editor with autocompletion (Ctrl+Space) flags syntax errors as you type (red underline). Your reasoning is what counts most.","For multiple-choice questions, the question says in brackets whether there is one or several right answers. Some questions are interactive: drag and drop, reordering or an animation to run.","When time is up, your answers are sent automatically. You can also stop the interview at any time.","Tab switches and pasted text are recorded."],
+  rules:["Duration: <b>2 h 30</b>. The timer starts when you click \"Start\" and keeps running even if you close the page.","Your answers are saved automatically in this browser: stay on the same computer and the same browser.","You can <b>flag a question</b> to come back to it later; the list is available at the top of the page.","For code, a Java editor with autocompletion (Ctrl+Space) flags syntax errors as you type (red underline). Your reasoning is what counts most.","For multiple-choice questions, the question says in brackets whether there is one or several right answers. Some questions are interactive: drag and drop, reordering or an animation to run.","When time is up, your answers are sent automatically. You can also stop the interview at any time.","Tab switches and pasted text are recorded."],
   first:"First name", last:"Last name", mail:"Email", start:"Start the assessment", needId:"Please enter your first name, last name and a valid email.",
   marked:"Flagged", markedT:"Flagged questions", noMarked:"No flagged questions yet. Use \"Flag\" on a question to find it here.", close:"Close",
   mark:"Flag", unmark:"Flagged", stop:"Stop the interview",
@@ -1103,7 +1103,7 @@ function staticTexts(){
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("h1").textContent = isRef ? (lang === "fr" ? "Évaluation technique Java · référence" : "Java technical assessment · reference") : t("h1");
-  $("lead").textContent = isRef ? `${QUESTIONS.length} questions · ${totalPts} points (note ramenée sur 100) · 2 h 45` : t("lead");
+  $("lead").textContent = isRef ? `${QUESTIONS.length} questions · ${totalPts} points (note ramenée sur 100) · 2 h 30` : t("lead");
   $("rules").innerHTML = t("rules").map(r => `<li><span>${r}</span></li>`).join("");
   $("submitInfo").textContent = isRef ? (lang === "fr" ? "Dans la version de référence, l'envoi est désactivé." : "Sending is disabled in the reference version.") : t("finishP");
   document.title = isRef ? document.title : `SIJO – ${t("title")}`;
