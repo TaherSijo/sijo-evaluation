@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Test d'envoi – Évaluation technique</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0a2540;color:#fff;font:16px/1.55 system-ui,Segoe UI,sans-serif;display:grid;place-items:center}
+  form{width:min(560px,92vw);background:#123a63;padding:28px;border-radius:12px}
+  h1{font-size:26px;margin:0 0 16px}
+  label{display:block;margin:14px 0 6px}
+  input,textarea{width:100%;box-sizing:border-box;font:16px system-ui;padding:10px;border-radius:8px;border:1px solid #8fd3ff;background:#fff;color:#0a2540}
+  button{margin-top:18px;font:600 16px system-ui;padding:12px 20px;border:0;border-radius:8px;background:#8fd3ff;color:#0a2540;cursor:pointer}
+  #status{margin-top:14px;min-height:1.5em}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Test d'envoi des réponses</h1>
+  <label for="nom">Nom du candidat</label>
+  <input id="nom" name="candidat" required value="Candidat Test">
+  <label for="rep">Réponse</label>
+  <textarea id="rep" name="reponse" rows="4">Réponse de test envoyée depuis GitHub Pages.</textarea>
+  <button type="submit">Envoyer</button>
+  <div id="status" role="status"></div>
+</form>
+<script>
+{
+  const f = document.getElementById('f'), s = document.getElementById('status');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    s.textContent = 'Envoi en cours…';
+    const data = Object.fromEntries(new FormData(f));
+    data._subject = '[TEST 3] Évaluation technique Java – envoi depuis GitHub Pages';
+    try {
+      const r = await fetch('https://formspree.io/f/xwlbvpbz', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      s.textContent = r.ok ? '✅ Réponses envoyées.' : '❌ Échec de l\'envoi (HTTP ' + r.status + ').';
+    } catch (err) {
+      s.textContent = '❌ Erreur réseau : ' + err.message;
+    }
+  });
+}
+</script>
+</body>
+</html>
